@@ -1,0 +1,14 @@
+[project]
+name = "tradecortex-server"
+version = "0.1.0"
+description = "TradeCortex: AI crypto trading agent (paper trading)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore:Using `httpx` with `starlette.testclient`"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"

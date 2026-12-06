@@ -1,0 +1,160 @@
+# Every push to main that changes the app builds a signed app bundle and sends it to Google Play,
+# to the track in the PLAY_TRACK variable (alpha = "Closed testing - Alpha"). Each closed testing
+# release goes to Google for review before testers get it. The first release must be uploaded
+# by hand in the Play Console (play/README.md, step 5); Google does not accept it through the API.
+#
+# Repository secrets (Settings > Secrets and variables > Actions), see play/README.md, step 6:
+#   SIGNING_KEYSTORE_BASE64   upload-keystore.jks as base64
+#   SIGNING_STORE_PASSWORD    keystore password
+#   SIGNING_KEY_ALIAS         key alias (upload)
+#   SIGNING_KEY_PASSWORD      key password
+#   API_BASE_URL, GOOGLE_WEB_CLIENT_ID   server address and sign-in (until they are set, nothing
+#                                        is built: the app would only show "not configured")
+#   PLAY_SERVICE_ACCOUNT_JSON service account key with "Release apps to testing tracks" for the app
+#                             (while it is missing, the bundle is built but not sent to Play)
+#   LEGAL_BASE_URL                       optional, defaults to GitHub Pages of this repo
+# Repository variables (optional):
+#   PLAY_TRACK                alpha (closed testing), internal (default), production
+#   PLAY_RELEASE_STATUS       completed (default); draft while the app was never reviewed
+name: Release to Google Play
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+      - "gradlew"
+      - "play/whatsnew/**"
+      - ".github/workflows/play.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: play-release
+  cancel-in-progress: false
+
+env:
+  PACKAGE_NAME: app.tradecortex
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - name: Check app config
+        id: check
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+        run: |
+          # A release without the server would only show "not configured".
+          missing=""
+          for name in API_BASE_URL GOOGLE_WEB_CLIENT_ID; do
+            if [ -z "${!name}" ]; then missing="$missing $name"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::warning::Secrets missing:$missing. Nothing was built (play/README.md, step 6)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: config
+    if: needs.config.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HAS_PLAY_KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The version code is the commit count, so the whole history is needed.
+          fetch-depth: 0
+
+      - name: Version
+        run: |
+          code=$(git rev-list --count HEAD)
+          name=$(sed -n 's/^appVersion=//p' gradle.properties)
+          if [ -z "$name" ]; then
+            echo "::error::appVersion not found in gradle.properties"
+            exit 1
+          fi
+          echo "VERSION_CODE=$code" >> "$GITHUB_ENV"
+          echo "VERSION_NAME=$name" >> "$GITHUB_ENV"
+          echo "Version $name ($code)" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest
+
+      - name: Upload key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::Secret SIGNING_KEYSTORE_BASE64 is missing"
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-keystore.jks"
+          echo "SIGNING_STORE_FILE=$RUNNER_TEMP/upload-keystore.jks" >> "$GITHUB_ENV"
+
+      - name: Build app bundle
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+          LEGAL_BASE_URL: ${{ secrets.LEGAL_BASE_URL }}
+        run: ./gradlew bundleRelease -PappVersionCode="$VERSION_CODE"
+
+      - name: Check the bundle is signed
+        run: |
+          if ! unzip -l app/build/outputs/bundle/release/app-release.aab | grep -qE 'META-INF/.*\.(RSA|EC|DSA)$'; then
+            echo "::error::app-release.aab is not signed"
+            exit 1
+          fi
+
+      - name: Keep bundle and R8 mapping
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ env.VERSION_NAME }}-${{ env.VERSION_CODE }}
+          path: |
+            app/build/outputs/bundle/release/app-release.aab
+            app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: error
+
+      - name: Upload to Google Play
+        if: env.HAS_PLAY_KEY == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ env.PACKAGE_NAME }}
+          releaseFiles: app/build/outputs/bundle/release/app-release.aab
+          releaseName: ${{ env.VERSION_NAME }} (${{ env.VERSION_CODE }})
+          tracks: ${{ vars.PLAY_TRACK || 'internal' }}
+          status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}
+          mappingFile: app/build/outputs/mapping/release/mapping.txt
+          whatsNewDirectory: play/whatsnew
+
+      - name: Play upload skipped
+        if: env.HAS_PLAY_KEY != 'true'
+        run: |
+          echo "::warning::Secret PLAY_SERVICE_ACCOUNT_JSON is missing: the bundle was built but not sent to Google Play (play/README.md, step 6)."
+
+      - name: Remove upload key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload-keystore.jks"

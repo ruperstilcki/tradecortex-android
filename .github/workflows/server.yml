@@ -1,0 +1,34 @@
+# Server tests (pytest, no network: fake exchange, fake LLM, fake Google) on every change to server/.
+# The server itself is updated by hand on the machine: git pull && docker compose up -d --build
+# (server/README.md).
+name: Server tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "server/**"
+      - ".github/workflows/server.yml"
+  pull_request:
+    paths:
+      - "server/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build test image
+        run: docker build --target test -t tradecortex-server-test server
+
+      - name: Tests
+        run: docker run --rm tradecortex-server-test
+
+      - name: Runtime image builds
+        run: docker build --target runtime -t tradecortex-server server

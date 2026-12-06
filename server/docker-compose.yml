@@ -1,0 +1,31 @@
+# TradeCortex server (SPEC §12). On the server: docker compose up -d
+# Moving to another server: docker compose down, copy data/ and .env, docker compose up -d there.
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    image: tradecortex-server
+    restart: unless-stopped
+    env_file: .env
+    # Runs as the owner of ./data on the host, so the database file stays yours (set TC_UID/TC_GID in .env).
+    user: "${TC_UID:-1000}:${TC_GID:-1000}"
+    volumes:
+      - ./data:/data
+    expose:
+      - "8000"
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    depends_on:
+      - api
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

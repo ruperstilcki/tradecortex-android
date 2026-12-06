@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- common actions -->
+    <string name="action_back">Nazad</string>
+    <string name="action_buy">Kupi</string>
+    <string name="action_sell">Prodaj</string>
+    <string name="action_cancel">Otkaži</string>
+    <string name="action_close">Zatvori</string>
+    <string name="action_delete">Obriši</string>
+    <string name="action_edit">Izmeni</string>
+    <string name="action_save">Sačuvaj</string>
+    <string name="action_retry">Pokušaj ponovo</string>
+    <string name="action_refresh">Osveži</string>
+    <string name="action_load_more">Učitaj još</string>
+    <string name="action_sign_out">Odjavi se</string>
+
+    <!-- gate -->
+    <string name="not_configured_title">Server nije podešen</string>
+    <string name="not_configured_text">Ova verzija nema adresu servera. Upiši api.baseUrl u local.properties i ponovo napravi aplikaciju.</string>
+    <string name="blocked_title">Nalog je blokiran</string>
+    <string name="blocked_text">Ovaj nalog više ne može da koristi TradeCortex. Piši na ruperstilcki90@gmail.com ako misliš da je greška.</string>
+    <string name="update_title">Potrebno je ažuriranje</string>
+    <string name="update_text">Ova verzija je prestara za server. Ažuriraj TradeCortex na Google Play-u.</string>
+    <string name="waiting_title">Na listi čekanja si</string>
+    <string name="waiting_text">TradeCortex je u zatvorenom testiranju. Moći ćeš da ga koristiš kad admin odobri %1$s.</string>
+    <string name="waiting_check">Proveri ponovo</string>
+
+    <!-- sign in -->
+    <string name="signin_tagline">AI agent koji trguje kriptom za tebe, za sada virtuelnim novcem</string>
+    <string name="signin_feature_news">Čita kripto vesti danonoćno i procenjuje šta je važno</string>
+    <string name="signin_feature_model">Kupuje samo kad su šanse veće od troškova, uz stop-loss na svakoj trgovini</string>
+    <string name="signin_feature_paper">Trgovina virtuelnim novcem sa pravim cenama, knjigom naloga i provizijama berze</string>
+    <string name="signin_feature_llm">Koristi naše AI modele ili dodaj svoje ključeve</string>
+    <string name="signin_google">Prijavi se preko Google-a</string>
+    <string name="signin_disclaimer">Samo simulirana trgovina. Ništa u aplikaciji nije finansijski savet.</string>
+
+    <!-- onboarding -->
+    <string name="onboarding_title">Pre nego što počneš</string>
+    <string name="onboarding_intro">TradeCortex pokreće AI agenta za trgovinu na našem serveru. Nekoliko stvari koje treba da znaš:</string>
+    <string name="onboarding_point_paper">Sve trgovine su simulirane, virtuelnim novcem. Pravi novac se ne koristi i ništa se ne može podići.</string>
+    <string name="onboarding_point_advice">Ništa u aplikaciji nije finansijski savet. Kripto je veoma nestabilan.</string>
+    <string name="onboarding_point_ai">AI modeli i model verovatnoće mogu da pogreše. Prošli rezultati ne predviđaju buduće.</string>
+    <string name="onboarding_point_keys">Ako dodaš svoje AI ključeve, čuvaju se šifrovani na serveru i koriste se samo za tvog agenta.</string>
+    <string name="onboarding_adult">Imam 18 ili više godina</string>
+    <string name="onboarding_accept">Prihvatam Uslove korišćenja i Politiku privatnosti</string>
+    <string name="onboarding_continue">Nastavi</string>
+    <string name="legal_terms">Uslovi korišćenja</string>
+    <string name="legal_privacy">Politika privatnosti</string>
+
+    <!-- tabs -->
+    <string name="tab_overview">Pregled</string>
+    <string name="tab_decisions">Odluke</string>
+    <string name="tab_news">Vesti</string>
+    <string name="tab_settings">Podešavanja</string>
+
+    <!-- overview -->
+    <string name="overview_agent">Agent</string>
+    <string name="overview_portfolio">Vrednost portfolija</string>
+    <string name="overview_benchmark">Kupi i drži BTC</string>
+    <string name="overview_cash">Gotovina</string>
+    <string name="overview_exposure">U pozicijama</string>
+    <string name="overview_start">Početni kapital</string>
+    <string name="overview_positions" tools:ignore="PluralsCandidate">Otvorene pozicije (%1$d)</string>
+    <string name="overview_no_positions">Nema otvorenih pozicija. Agent kupuje kad se poklope sveže vesti i dobre šanse.</string>
+    <string name="paper_notice">Simulirana trgovina: virtuelni novac sa pravim cenama, knjigom naloga i provizijama. Nije finansijski savet.</string>
+    <string name="days_short">%1$d d</string>
+    <string name="chart_empty">Grafikon se popunjava sat po sat posle prvih snimaka.</string>
+    <string name="chart_portfolio">Portfolio</string>
+    <string name="chart_benchmark">Kupi i drži BTC</string>
+    <string name="chart_description">Vrednost portfolija %1$s, kupi i drži BTC %2$s</string>
+
+    <string name="agent_running">Radi</string>
+    <string name="agent_stopped">Zaustavljen</string>
+    <string name="agent_paused">Pauziran za danas</string>
+    <string name="agent_waiting_llm">Čeka AI model</string>
+    <string name="agent_stopped_drawdown">Zaustavljen: limit gubitka</string>
+    <string name="agent_paused_until">Dostignut dnevni limit gubitka. Nove kupovine ponovo %1$s.</string>
+    <string name="agent_llm_until">Nove kupovine čekaju AI model do %1$s. Otvorene pozicije su i dalje zaštićene.</string>
+    <string name="agent_llm_until_alone">Bez AI provere do %1$s: model verovatnoće odlučuje sam.</string>
+    <string name="agent_drawdown_text">Portfolio je pao za tvoj maksimalni gubitak, pa je agent stao. Pregledaj podešavanja rizika pre ponovnog pokretanja.</string>
+    <string name="agent_last_run">Poslednja provera %1$s</string>
+    <string name="agent_no_llm">Nijedan AI model nije dostupan. Dodirni da podesiš modele.</string>
+    <string name="agent_model">AI model: %1$s</string>
+    <string name="agent_start">Pokreni agenta</string>
+    <string name="agent_stop">Zaustavi agenta</string>
+    <string name="agent_stop_title">Zaustaviti agenta?</string>
+    <string name="agent_stop_text">Agent prestaje da kupuje i prodaje. Otvorene pozicije ostaju kakve jesu, osim ako ih sada ne prodaš.</string>
+    <string name="agent_stop_close" tools:ignore="PluralsCandidate">Prodaj i sve otvorene pozicije (%1$d)</string>
+    <string name="agent_closed_result">Prodato pozicija: %1$d, neuspešno: %2$d.</string>
+
+    <string name="position_qty">Količina</string>
+    <string name="position_entry">Ulazna cena</string>
+    <string name="position_price">Cena sada</string>
+    <string name="position_stale">sa zakašnjenjem</string>
+    <string name="position_value">Vrednost</string>
+    <string name="position_sl">Stop-loss</string>
+    <string name="position_tp">Take-profit</string>
+    <string name="position_time_stop">Prodaja najkasnije</string>
+    <string name="position_opened">Otvorena</string>
+
+    <!-- decisions -->
+    <string name="decisions_tab">Odluke</string>
+    <string name="trades_tab">Trgovine</string>
+    <string name="assessments_tab">Šanse sada</string>
+    <string name="decisions_empty">Još nema odluka. Agent odlučuje kad postoji razlog da kupi ili proda.</string>
+    <string name="trades_empty">Još nema trgovina.</string>
+    <string name="assessments_empty">Još nema procena. Pojavljuju se posle prve provere agenta.</string>
+    <string name="assessments_help">p je šansa da cena dostigne take-profit pre stop-loss-a. Crta označava prag isplativosti posle provizija. Agent kupuje samo kad je p jasno iznad nje i postoji sveža vest.</string>
+    <string name="assessment_updated">Ažurirano %1$s</string>
+    <string name="decision_executed">Izvršeno</string>
+    <string name="decision_vetoed">AI odbio</string>
+    <string name="decision_skipped">Preskočeno</string>
+    <string name="decision_blocked">Blokirao limit rizika</string>
+    <string name="decision_failed">Neuspešno</string>
+    <string name="decision_pending">Na čekanju</string>
+    <string name="decision_ev">Očekivana vrednost</string>
+    <string name="decision_sl_tp">Stop / cilj</string>
+    <string name="decision_notional">Iznos</string>
+    <string name="decision_llm">AI provera (%1$s)</string>
+    <string name="decision_news">Na osnovu</string>
+    <string name="decision_outcome">Ishod: %1$s</string>
+    <string name="prob_label">p = %1$s</string>
+    <string name="prob_breakeven">prag %1$s</string>
+    <string name="detail_llm_unavailable">Nijedan AI model nije bio dostupan, pa je kupovina sačekala.</string>
+    <string name="detail_without_llm">Kupljeno bez AI provere: nijedan AI model nije bio dostupan.</string>
+    <string name="detail_no_answer">AI model nije dao odgovor za ovu trgovinu.</string>
+    <string name="detail_daily_loss_pause">Dostignut dnevni limit gubitka.</string>
+    <string name="detail_max_open_positions">Dostignut najveći broj otvorenih pozicija.</string>
+    <string name="detail_max_exposure">Dostignut najveći deo portfolija u pozicijama.</string>
+    <string name="detail_no_cash">Nema dovoljno gotovine.</string>
+    <string name="detail_below_min">Iznos je ispod minimalnog naloga berze.</string>
+    <string name="detail_liquidity">Nema dovoljno ponude u knjizi naloga.</string>
+    <string name="detail_exchange_error">Berza nije bila dostupna.</string>
+    <string name="detail_other">Pogledaj detalje ispod.</string>
+    <string name="trade_qty_price">Količina @ cena</string>
+    <string name="trade_notional">Iznos</string>
+    <string name="trade_fee">Provizija</string>
+    <string name="trade_reason">Razlog</string>
+    <string name="reason_take_profit">Take-profit</string>
+    <string name="reason_stop_loss">Stop-loss</string>
+    <string name="reason_trailing_stop">Pokretni stop</string>
+    <string name="reason_time_stop">Isteklo vreme</string>
+    <string name="reason_signal">Šanse su se okrenule</string>
+    <string name="reason_manual">Prodao si ti</string>
+    <string name="reason_entry">Ulaz</string>
+    <string name="reason_other">Drugo</string>
+    <string name="feature_news">Vesti</string>
+    <string name="feature_trend">Trend</string>
+    <string name="feature_htf_trend">Dugi trend</string>
+    <string name="feature_momentum">Zamah</string>
+    <string name="feature_volume">Obim</string>
+    <string name="feature_btc_trend">BTC trend</string>
+    <string name="feature_fear_greed">Strah i pohlepa</string>
+    <string name="feature_other">Drugo</string>
+
+    <!-- news -->
+    <string name="news_relevant">Važne</string>
+    <string name="news_all">Sve</string>
+    <string name="news_empty">Još nema vesti.</string>
+    <string name="news_fear_greed">Indeks straha i pohlepe</string>
+    <string name="news_market">Tržište</string>
+    <string name="news_pending">Čeka AI analizu</string>
+    <string name="news_skipped">Nije analizirana (starija vest)</string>
+    <plurals name="news_sources_more">
+        <item quantity="one">+%1$d izvor</item>
+        <item quantity="few">+%1$d izvora</item>
+        <item quantity="other">+%1$d izvora</item>
+    </plurals>
+
+    <!-- settings -->
+    <string name="settings_agent">Agent</string>
+    <string name="settings_exchange">Berza</string>
+    <string name="settings_exchange_note">Provizije, minimalni nalozi i cene prate izabranu berzu. Svaka berza ima svoj portfolio virtuelnog novca.</string>
+    <string name="settings_plan">Plan trgovine</string>
+    <string name="settings_risk">Rizik</string>
+    <string name="settings_risk_limits">Limiti rizika</string>
+    <string name="settings_risk_summary">%1$s rizika po trgovini · najviše pozicija: %2$d · stop na %3$s gubitka</string>
+    <string name="settings_coins">Kovanice</string>
+    <string name="settings_trailing">Pokretni stop</string>
+    <string name="settings_trailing_desc">Podiže stop-loss dok cena raste</string>
+    <string name="settings_requires_news">Kupuj samo na vesti</string>
+    <string name="settings_requires_news_desc">Kupuje samo kad to podržava sveža vest</string>
+    <string name="settings_without_llm">Trguj bez AI provere</string>
+    <string name="settings_without_llm_desc">Kad nijedan AI model nije dostupan, model verovatnoće odlučuje sam</string>
+    <string name="settings_discount">Popust na proviziju (%1$s)</string>
+    <string name="settings_discount_desc">Računa proviziju kao da je plaćena tokenom berze (%1$s jeftinije)</string>
+    <string name="settings_ai">Veštačka inteligencija</string>
+    <string name="settings_ai_models">AI modeli</string>
+    <string name="settings_portfolio">Portfolio</string>
+    <string name="settings_reset">Resetuj portfolio</string>
+    <string name="settings_reset_desc">Počinje iz početka sa novim virtuelnim novcem na trenutnoj berzi.</string>
+    <string name="settings_reset_text">Sve pozicije, trgovine i istorija na ovoj berzi biće obrisane, a portfolio počinje ponovo sa:</string>
+    <string name="settings_reset_amount">Početni kapital</string>
+    <string name="settings_reset_done">Portfolio je resetovan.</string>
+    <string name="settings_notifications">Obaveštenja</string>
+    <string name="settings_notify_trades">Trgovine</string>
+    <string name="settings_notify_agent">Status agenta</string>
+    <string name="settings_notify_blocked">Obaveštenja su isključena za TradeCortex.</string>
+    <string name="settings_notify_allow">Dozvoli obaveštenja</string>
+    <string name="settings_notify_note">Telefon proverava novosti od agenta otprilike na svakih 30 minuta.</string>
+    <string name="settings_language">Jezik</string>
+    <string name="language_system">Jezik telefona</string>
+    <string name="language_en">English</string>
+    <string name="language_sr">Srpski (latinica)</string>
+    <string name="settings_about">O aplikaciji</string>
+    <string name="settings_version">Verzija %1$s (%2$d)</string>
+    <string name="settings_account">Nalog</string>
+    <string name="settings_sign_out_text">Agent nastavlja da radi na serveru. Prijavi se ponovo da ga vidiš.</string>
+    <string name="settings_delete_account">Obriši nalog</string>
+    <string name="settings_delete_text">Tvoj nalog, portfoliji, odluke i AI ključevi biće trajno obrisani. Ovo se ne može poništiti.</string>
+    <string name="exchange_conflict_title">Otvorene pozicije</string>
+    <string name="exchange_conflict_text">Za prelazak na %1$s prvo moraju da se prodaju otvorene pozicije na trenutnoj berzi. Prodati ih sve sada?</string>
+    <string name="exchange_conflict_confirm">Prodaj i promeni</string>
+    <string name="fee_taker">provizija %1$s</string>
+    <string name="fee_maker_taker">maker %1$s, taker %2$s</string>
+    <string name="fee_maker">Maker provizija</string>
+    <string name="fee_taker_label">Taker provizija</string>
+    <string name="coins_note">Agent prati vesti i trguje samo ovim kovanicama.</string>
+
+    <string name="plan_day">Dnevno</string>
+    <string name="plan_week">Nedeljno</string>
+    <string name="plan_month">Mesečno</string>
+    <string name="plan_quarter">Kvartalno</string>
+    <string name="plan_half_year">Polugodišnje</string>
+    <string name="plan_day_desc">Proverava na 15 minuta, drži najviše 1 dan</string>
+    <string name="plan_week_desc">Proverava na sat vremena, drži najviše 7 dana</string>
+    <string name="plan_month_desc">Proverava na 4 sata, drži najviše 30 dana</string>
+    <string name="plan_quarter_desc">Proverava na 12 sati, drži najviše 90 dana</string>
+    <string name="plan_half_year_desc">Proverava jednom dnevno, drži najviše 6 meseci</string>
+
+    <string name="risk_conservative">Oprezno</string>
+    <string name="risk_moderate">Umereno</string>
+    <string name="risk_aggressive">Smelo</string>
+    <string name="risk_custom">Prilagođeno</string>
+    <string name="risk_custom_active">Koriste se prilagođeni limiti. Izaberi profil da se vratiš na njegove vrednosti.</string>
+    <string name="risk_dialog_note">Vrednosti su procenti portfolija. Server proverava dozvoljene opsege.</string>
+    <string name="risk_per_trade" formatted="false">Rizik po trgovini (%)</string>
+    <string name="risk_max_position" formatted="false">Najveća pozicija (%)</string>
+    <string name="risk_max_open">Najviše otvorenih pozicija</string>
+    <string name="risk_min_edge" formatted="false">Najmanja prednost iznad praga (%)</string>
+    <string name="risk_daily_loss" formatted="false">Dnevni limit gubitka (%)</string>
+    <string name="risk_drawdown" formatted="false">Zaustavi agenta posle gubitka od (%)</string>
+    <string name="risk_exposure" formatted="false">Najveći deo portfolija u pozicijama (%)</string>
+
+    <!-- LLM models -->
+    <string name="llm_title">AI modeli</string>
+    <string name="llm_intro">Agent traži od AI modela da proveri svaku kupovinu. Koristi tvoje modele redom; kad jednom istekne dnevna kvota ili krediti, prelazi na sledeći. Bez tvojih modela koristi TradeCortex modele.</string>
+    <string name="llm_admin_intro">Sistemski modeli analiziraju vesti za sve (uloga „analiza“) i proveravaju trgovine korisnika bez sopstvenih modela (uloga „odluke“).</string>
+    <string name="llm_status">Stanje</string>
+    <string name="llm_none_available">Trenutno nijedan AI model nije dostupan</string>
+    <string name="llm_use_system">Koristi TradeCortex modele</string>
+    <string name="llm_use_system_desc">Kad tvoji nisu dostupni. Danas iskorišćeno: %1$d od %2$d.</string>
+    <string name="llm_my_models">Moji modeli</string>
+    <string name="llm_system_models">Sistemski modeli</string>
+    <string name="llm_empty">Nemaš svoje modele. To je u redu: koriste se TradeCortex modeli.</string>
+    <string name="llm_admin_empty">Nema sistemskih modela. Dodaj bar jedan sa ulogom „analiza“, inače se vesti neće analizirati.</string>
+    <string name="llm_order_note">Dodirni model da vidiš kvotu, isključiš ga ili pomeriš.</string>
+    <string name="llm_add">Dodaj model</string>
+    <string name="llm_edit">Izmeni model</string>
+    <string name="llm_get_gemini_key">Uzmi besplatan Gemini API ključ</string>
+    <string name="llm_key_note">Ključevi se šalju preko HTTPS-a, čuvaju se šifrovani na serveru i više se nikad ne prikazuju.</string>
+    <string name="llm_delete_title">Obrisati model?</string>
+    <string name="llm_delete_text">%1$s i njegov ključ biće obrisani.</string>
+    <string name="provider_gemini">Google Gemini</string>
+    <string name="provider_openai">OpenAI-kompatibilan</string>
+    <string name="model_available">Dostupan</string>
+    <string name="model_cooldown">Kratka pauza</string>
+    <string name="model_exhausted">Kvota potrošena</string>
+    <string name="model_invalid">Ne radi</string>
+    <string name="model_off">Isključen</string>
+    <string name="model_available_at">Ponovo dostupan %1$s</string>
+    <string name="model_invalid_reason">Problem: %1$s. Ispravi ga preko „Izmeni“.</string>
+    <string name="model_provider">Dobavljač</string>
+    <string name="model_name">Model</string>
+    <string name="model_base_url">API adresa</string>
+    <string name="model_key">API ključ</string>
+    <string name="model_key_keep">Ostavi prazno da zadržiš %1$s</string>
+    <string name="model_label">Naziv (opciono)</string>
+    <string name="model_role">Uloga</string>
+    <string name="model_calls_today">Pozivi / greške danas</string>
+    <string name="model_last_used">Poslednji put korišćen</string>
+    <string name="model_last_error">Poslednja greška: %1$s</string>
+    <string name="model_order">Redosled</string>
+    <string name="model_move_earlier">Pomeri ranije</string>
+    <string name="model_move_later">Pomeri kasnije</string>
+    <string name="model_turn_off">Isključi</string>
+    <string name="model_turn_on">Uključi</string>
+    <string name="role_analysis">Analiza</string>
+    <string name="role_decision">Odluke</string>
+    <string name="role_both">Oba</string>
+
+    <!-- admin -->
+    <string name="admin_title">Admin</string>
+    <string name="admin_open">Korisnici, modeli, provizije, izvori</string>
+    <string name="admin_tab_overview">Pregled</string>
+    <string name="admin_tab_users">Korisnici</string>
+    <string name="admin_tab_models">Modeli</string>
+    <string name="admin_tab_usage">Potrošnja</string>
+    <string name="admin_tab_exchanges">Berze</string>
+    <string name="admin_tab_sources">Izvori</string>
+    <string name="admin_tab_config">Podešavanja</string>
+    <string name="admin_users_pending">Čekaju odobrenje</string>
+    <string name="admin_users_approved">Odobreni korisnici</string>
+    <string name="admin_agents_running">Agenti koji rade</string>
+    <string name="admin_news_today">Vesti u poslednja 24 h</string>
+    <string name="admin_news_pending">Vesti koje čekaju analizu</string>
+    <string name="admin_system_models">Dostupni sistemski modeli</string>
+    <string name="admin_no_models_hint">Dodaj sistemski model (kartica Modeli), inače se vesti ne analiziraju i agenti ne mogu da trguju.</string>
+    <string name="admin_user_meta">Pridružio se %1$s · viđen %2$s</string>
+    <string name="admin_user_role">Uloga</string>
+    <string name="admin_user_agent">Agent</string>
+    <string name="admin_user_llm">TradeCortex AI danas</string>
+    <string name="admin_default">podrazumevano</string>
+    <string name="admin_approve">Odobri</string>
+    <string name="admin_block">Blokiraj</string>
+    <string name="admin_limit">Dnevni AI limit</string>
+    <string name="admin_limit_text">Koliko provera trgovine TradeCortex modelima %1$s sme da koristi dnevno.</string>
+    <string name="admin_limit_field">Provera dnevno</string>
+    <string name="admin_limit_default">Podrazumevano</string>
+    <string name="admin_make_admin">Postavi za admina</string>
+    <string name="admin_remove_admin">Ukloni admina</string>
+    <string name="admin_usage_empty">Nema AI poziva u ovom periodu.</string>
+    <string name="admin_usage_system">sistemski</string>
+    <string name="admin_usage_own">svoj ključ</string>
+    <string name="admin_usage_calls">Pozivi</string>
+    <string name="admin_usage_errors">grešaka</string>
+    <string name="admin_usage_tokens">Tokeni ulaz / izlaz</string>
+    <string name="admin_fees_note">Provizije su osnovne spot provizije berzi. Promeni ih kad berza promeni cenovnik.</string>
+    <string name="admin_quote">Valuta</string>
+    <string name="admin_enabled">Dostupna korisnicima</string>
+    <string name="admin_edit_fees">Izmeni provizije</string>
+    <string name="admin_add_source">Dodaj RSS izvor</string>
+    <string name="admin_source_meta">%1$s · na %2$d min · preuzeto %3$s</string>
+    <string name="admin_source_name">Naziv</string>
+    <string name="admin_source_url">RSS adresa (https)</string>
+    <string name="admin_source_interval">Proveravaj na (minuta)</string>
+    <string name="admin_auto_approve">Automatski odobri nove korisnike</string>
+    <string name="admin_auto_approve_desc">Isključeno: novi korisnici čekaju na listi čekanja</string>
+    <string name="admin_per_day">TradeCortex AI provera po korisniku dnevno</string>
+    <string name="admin_per_day_hint">Podrazumevani limit, može se menjati po korisniku</string>
+    <string name="admin_capital">Podrazumevani početni kapital</string>
+    <string name="admin_universe">Kovanice koje korisnici mogu da biraju</string>
+    <string name="admin_default_symbols">Podrazumevane kovanice za nove korisnike</string>
+    <string name="admin_terms_version">Verzija uslova</string>
+    <string name="admin_terms_hint">Povećaj je i svi moraju ponovo da prihvate uslove</string>
+    <string name="admin_min_version">Najmanji kod verzije aplikacije</string>
+    <string name="admin_min_version_hint">Starije aplikacije traže ažuriranje</string>
+    <string name="admin_saved">Sačuvano.</string>
+    <string name="user_approved">Odobren</string>
+    <string name="user_blocked">Blokiran</string>
+    <string name="user_pending">Čeka</string>
+
+    <!-- errors -->
+    <string name="error_generic">Nešto nije u redu. Pokušaj ponovo.</string>
+    <string name="error_network">Nema veze sa serverom. Proveri internet i pokušaj ponovo.</string>
+    <string name="error_server">Server ima problem. Pokušaj ponovo za nekoliko minuta.</string>
+    <string name="error_session">Sesija je istekla. Prijavi se ponovo.</string>
+    <string name="error_sign_in">Prijava preko Google-a nije uspela. Pokušaj ponovo.</string>
+    <string name="error_positions_open">Prvo prodaj otvorene pozicije.</string>
+    <string name="error_exchange">Berza nije dostupna. Pokušaj ponovo.</string>
+    <string name="error_terms_changed">Uslovi su promenjeni. Pročitaj ih ponovo.</string>
+    <string name="error_validation">Proveri unete vrednosti.</string>
+    <string name="error_forbidden">Ovo može samo admin.</string>
+
+    <!-- notifications -->
+    <string name="channel_trades">Trgovine</string>
+    <string name="channel_trades_desc">Kad agent kupi ili proda</string>
+    <string name="channel_agent">Status agenta</string>
+    <string name="channel_agent_desc">Kad agent stane, pauzira ili nema AI model</string>
+    <string name="notif_buy_title">Kupljeno: %1$s</string>
+    <string name="notif_buy_text">%1$s po ceni %2$s</string>
+    <string name="notif_sell_title">Prodato: %1$s</string>
+    <string name="notif_sell_text">Po ceni %1$s, rezultat %2$s (%3$s)</string>
+    <string name="notif_agent_stopped_title">Agent je zaustavljen</string>
+    <string name="notif_agent_stopped_text">Dostignut je limit gubitka. Pregledaj podešavanja rizika pre ponovnog pokretanja.</string>
+    <string name="notif_daily_loss_title">Agent je pauziran za danas</string>
+    <string name="notif_daily_loss_text">Dostignut dnevni limit gubitka. Nove kupovine ponovo %1$s.</string>
+    <string name="notif_llm_title">Nijedan AI model nije dostupan</string>
+    <string name="notif_llm_text">Nove kupovine čekaju do %1$s. Dodaj svoj model ili uključi TradeCortex modele.</string>
+</resources>

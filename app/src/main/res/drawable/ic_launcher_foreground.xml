@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Three candlesticks and a rising line inside the adaptive-icon safe zone (66dp circle). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FF3DDC97" android:pathData="M37,52h8v16h-8z M40,46h2v28h-2z" />
+    <path android:fillColor="#FFFF6B6B" android:pathData="M50,48h8v12h-8z M53,42h2v24h-2z" />
+    <path android:fillColor="#FF3DDC97" android:pathData="M63,38h8v18h-8z M66,32h2v30h-2z" />
+    <path
+        android:strokeColor="#FFFFC857"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M33,76 L46,64 L56,68 L75,48" />
+</vector>

@@ -1,0 +1,29 @@
+TradeCortex je AI agent za trgovinu kriptom koji radi danonoćno na serveru, pa telefon ne mora. Aplikacija je njegova kontrolna tabla: biraš berzu, plan i rizik, i vidiš svaku odluku sa obrazloženjem.
+
+VIRTUELNI NOVAC, PRAVI TRŽIŠNI PODACI
+• Simulirani novac, prave cene, knjiga naloga, minimalni nalozi i provizije berze koju izabereš
+• Binance, OKX, Bybit ili Kraken; svaka berza ima svoj portfolio
+• Agent nikad ništa ne povlači: samo drži kovanice ili ih vraća u USDT/USD
+
+AGENT KOJI OBJAŠNJAVA SVOJE ODLUKE
+• Uživo prati kripto vesti i procenjuje kako naslov može da pomeri cenu kovanice
+• Model verovatnoće sa marginama: kupuje samo kad je očekivana vrednost posle provizija pozitivna
+• AI model proverava svaku kupovinu i može da je zabrani
+• Stop-loss, take-profit, prateći stop i vremenski rok štite svaku poziciju
+• Vidi trenutne šanse za svaku kovanicu, odluke, trgovine i njihove rezultate
+
+TVOJ PLAN, TVOJ RIZIK
+• Planovi trgovine za dan, nedelju, mesec, kvartal ili pola godine
+• Oprezno, umereno ili hrabro, ili tvoji limiti po trgovini
+• Agent pauzira posle dnevnog gubitka i staje na granici gubitka koju postaviš
+
+TVOJI AI MODELI
+• Podrazumevano koristi TradeCortex modele
+• Dodaj svoje ključeve (Google Gemini, dobavljači kompatibilni sa OpenAI-jem) kao čipove, uključuj ih i isključuj i biraj redosled
+• Kad modelu istekne dnevna kvota ili krediti, agent prelazi na sledeći
+
+Obaveštenja o trgovinama i statusu agenta. Bez reklama. Engleski i srpski.
+
+TradeCortex je u testiranju: novi nalozi čekaju na listi čekanja. Za osobe sa 18 ili više godina.
+
+Nije finansijski savet. Sve trgovine su simulirane; pravi novac se ne uplaćuje, ne koristi u trgovini i ne isplaćuje, a simulirani rezultati ne obećavaju nikakav rezultat sa pravim novcem.

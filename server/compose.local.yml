@@ -1,0 +1,6 @@
+# Local testing without Cloudflare: docker compose -f docker-compose.yml -f compose.local.yml up api
+# The API is then on http://127.0.0.1:8000 (Android emulator: http://10.0.2.2:8000).
+services:
+  api:
+    ports:
+      - "127.0.0.1:8000:8000"

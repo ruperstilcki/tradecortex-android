@@ -1,0 +1,29 @@
+TradeCortex is an AI trading agent for crypto that works around the clock on a server, so your phone does not have to. The app is its control panel: you choose the exchange, the plan and the risk, and see every decision with its reasons.
+
+PAPER TRADING WITH REAL MARKET DATA
+• Simulated money, real prices, order books, minimum orders and fees of the exchange you choose
+• Binance, OKX, Bybit or Kraken; each exchange has its own paper portfolio
+• The agent never withdraws anything: it only holds coins or converts back to USDT/USD
+
+AN AGENT THAT EXPLAINS ITSELF
+• Follows crypto news live and scores how each headline may move a coin
+• A probability model with margins: it buys only when the expected value after fees is positive
+• An AI model reviews every buy and can veto it
+• Stop-loss, take-profit, trailing stop and a time limit protect every position
+• See the odds for each coin right now, the decisions, the trades and their results
+
+YOUR PLAN, YOUR RISK
+• Trading plans for a day, a week, a month, a quarter or half a year
+• Careful, moderate or bold, or your own limits per trade
+• The agent pauses after a daily loss and stops at the loss limit you set
+
+YOUR OWN AI MODELS
+• Uses TradeCortex models by default
+• Add your own keys (Google Gemini, OpenAI-compatible providers) as chips, turn them on and off and set their order
+• When a model runs out of daily quota or credits, the agent moves to the next one
+
+Notifications about trades and the agent's status. No ads. English and Serbian.
+
+TradeCortex is in testing: new accounts join a waiting list. For people aged 18 and older.
+
+Not financial advice. All trades are simulated; no real money is deposited, traded or paid out, and simulated results do not promise any result with real money.

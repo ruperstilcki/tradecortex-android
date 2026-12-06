@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" translatable="false">TradeCortex</string>
+    <string name="app_short_name" translatable="false">TradeCortex</string>
+
+    <!-- common actions -->
+    <string name="action_back">Back</string>
+    <string name="action_buy">Buy</string>
+    <string name="action_sell">Sell</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_save">Save</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_load_more">Load more</string>
+    <string name="action_sign_out">Sign out</string>
+
+    <!-- gate -->
+    <string name="not_configured_title">Server not set up</string>
+    <string name="not_configured_text">This build has no server address. Set api.baseUrl in local.properties and build again.</string>
+    <string name="blocked_title">Account blocked</string>
+    <string name="blocked_text">This account can no longer use TradeCortex. Write to ruperstilcki90@gmail.com if you think this is a mistake.</string>
+    <string name="update_title">Update needed</string>
+    <string name="update_text">This version is too old for the server. Update TradeCortex from Google Play.</string>
+    <string name="waiting_title">You\'re on the waiting list</string>
+    <string name="waiting_text">TradeCortex is in closed testing. You\'ll be able to use it once the admin approves %1$s.</string>
+    <string name="waiting_check">Check again</string>
+
+    <!-- sign in -->
+    <string name="signin_tagline">An AI agent that trades crypto for you, with paper money for now</string>
+    <string name="signin_feature_news">Reads crypto news around the clock and judges what matters</string>
+    <string name="signin_feature_model">Buys only when the odds beat the fees, with a stop-loss on every trade</string>
+    <string name="signin_feature_paper">Paper trading with real prices, order books and exchange fees</string>
+    <string name="signin_feature_llm">Use our AI models or add your own keys</string>
+    <string name="signin_google">Sign in with Google</string>
+    <string name="signin_disclaimer">Simulated trading only. Nothing in the app is financial advice.</string>
+
+    <!-- onboarding -->
+    <string name="onboarding_title">Before you start</string>
+    <string name="onboarding_intro">TradeCortex runs an AI trading agent on our server. A few things to know:</string>
+    <string name="onboarding_point_paper">All trades are simulated with paper money. No real money is used and nothing can be withdrawn.</string>
+    <string name="onboarding_point_advice">Nothing in the app is financial advice. Crypto is very volatile.</string>
+    <string name="onboarding_point_ai">AI models and the probability model can be wrong. Past results do not predict future results.</string>
+    <string name="onboarding_point_keys">If you add your own AI keys, they are stored encrypted on the server and used only for your agent.</string>
+    <string name="onboarding_adult">I am 18 or older</string>
+    <string name="onboarding_accept">I accept the Terms of Use and the Privacy Policy</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="legal_terms">Terms of Use</string>
+    <string name="legal_privacy">Privacy Policy</string>
+
+    <!-- tabs -->
+    <string name="tab_overview">Overview</string>
+    <string name="tab_decisions">Decisions</string>
+    <string name="tab_news">News</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- overview -->
+    <string name="overview_agent">Agent</string>
+    <string name="overview_portfolio">Portfolio value</string>
+    <string name="overview_benchmark">Buy and hold BTC</string>
+    <string name="overview_cash">Cash</string>
+    <string name="overview_exposure">In positions</string>
+    <string name="overview_start">Starting capital</string>
+    <string name="overview_positions" tools:ignore="PluralsCandidate">Open positions (%1$d)</string>
+    <string name="overview_no_positions">No open positions. The agent buys when fresh news and the odds line up.</string>
+    <string name="paper_notice">Paper trading: simulated money with real prices, order books and fees. Not financial advice.</string>
+    <string name="days_short">%1$d d</string>
+    <string name="chart_empty">The chart fills in hour by hour after the first snapshots.</string>
+    <string name="chart_portfolio">Portfolio</string>
+    <string name="chart_benchmark">BTC buy and hold</string>
+    <string name="chart_description">Portfolio value %1$s, buy and hold BTC %2$s</string>
+
+    <string name="agent_running">Running</string>
+    <string name="agent_stopped">Stopped</string>
+    <string name="agent_paused">Paused for today</string>
+    <string name="agent_waiting_llm">Waiting for an AI model</string>
+    <string name="agent_stopped_drawdown">Stopped: loss limit</string>
+    <string name="agent_paused_until">Daily loss limit reached. New entries resume %1$s.</string>
+    <string name="agent_llm_until">New entries wait for an AI model until %1$s. Open positions are still protected.</string>
+    <string name="agent_llm_until_alone">No AI review until %1$s: the probability model decides alone.</string>
+    <string name="agent_drawdown_text">The portfolio fell by your maximum drawdown, so the agent stopped. Review your risk settings before starting it again.</string>
+    <string name="agent_last_run">Last check %1$s</string>
+    <string name="agent_no_llm">No AI model is available. Tap to set up models.</string>
+    <string name="agent_model">AI model: %1$s</string>
+    <string name="agent_start">Start agent</string>
+    <string name="agent_stop">Stop agent</string>
+    <string name="agent_stop_title">Stop the agent?</string>
+    <string name="agent_stop_text">The agent stops buying and selling. Open positions stay as they are unless you sell them now.</string>
+    <string name="agent_stop_close" tools:ignore="PluralsCandidate">Also sell all open positions (%1$d)</string>
+    <string name="agent_closed_result">Positions sold: %1$d, failed: %2$d.</string>
+
+    <string name="position_qty">Quantity</string>
+    <string name="position_entry">Entry price</string>
+    <string name="position_price">Price now</string>
+    <string name="position_stale">delayed</string>
+    <string name="position_value">Value</string>
+    <string name="position_sl">Stop-loss</string>
+    <string name="position_tp">Take-profit</string>
+    <string name="position_time_stop">Sell by</string>
+    <string name="position_opened">Opened</string>
+
+    <!-- decisions -->
+    <string name="decisions_tab">Decisions</string>
+    <string name="trades_tab">Trades</string>
+    <string name="assessments_tab">Odds now</string>
+    <string name="decisions_empty">No decisions yet. The agent decides when there is a reason to buy or sell.</string>
+    <string name="trades_empty">No trades yet.</string>
+    <string name="assessments_empty">No assessments yet. They appear after the agent\'s first check.</string>
+    <string name="assessments_help">p is the chance that the take-profit is reached before the stop-loss. The line marks break-even after fees. The agent buys only when p is clearly above it and there is fresh news.</string>
+    <string name="assessment_updated">Updated %1$s</string>
+    <string name="decision_executed">Done</string>
+    <string name="decision_vetoed">Rejected by AI</string>
+    <string name="decision_skipped">Skipped</string>
+    <string name="decision_blocked">Blocked by risk limit</string>
+    <string name="decision_failed">Failed</string>
+    <string name="decision_pending">Pending</string>
+    <string name="decision_ev">Expected value</string>
+    <string name="decision_sl_tp">Stop / target</string>
+    <string name="decision_notional">Amount</string>
+    <string name="decision_llm">AI review (%1$s)</string>
+    <string name="decision_news">Based on</string>
+    <string name="decision_outcome">Result: %1$s</string>
+    <string name="prob_label">p = %1$s</string>
+    <string name="prob_breakeven">break-even %1$s</string>
+    <string name="detail_llm_unavailable">No AI model was available, so the entry waited.</string>
+    <string name="detail_without_llm">Bought without AI review: no AI model was available.</string>
+    <string name="detail_no_answer">The AI model gave no answer for this trade.</string>
+    <string name="detail_daily_loss_pause">Daily loss limit reached.</string>
+    <string name="detail_max_open_positions">Maximum number of open positions reached.</string>
+    <string name="detail_max_exposure">Maximum share of the portfolio in positions reached.</string>
+    <string name="detail_no_cash">Not enough cash.</string>
+    <string name="detail_below_min">Amount is below the exchange\'s minimum order.</string>
+    <string name="detail_liquidity">Not enough volume in the order book.</string>
+    <string name="detail_exchange_error">The exchange could not be reached.</string>
+    <string name="detail_other">See the details below.</string>
+    <string name="trade_qty_price">Quantity @ price</string>
+    <string name="trade_notional">Amount</string>
+    <string name="trade_fee">Fee</string>
+    <string name="trade_reason">Why</string>
+    <string name="reason_take_profit">Take-profit</string>
+    <string name="reason_stop_loss">Stop-loss</string>
+    <string name="reason_trailing_stop">Trailing stop</string>
+    <string name="reason_time_stop">Time limit</string>
+    <string name="reason_signal">Odds turned</string>
+    <string name="reason_manual">Sold by you</string>
+    <string name="reason_entry">Entry</string>
+    <string name="reason_other">Other</string>
+    <string name="feature_news">News</string>
+    <string name="feature_trend">Trend</string>
+    <string name="feature_htf_trend">Long trend</string>
+    <string name="feature_momentum">Momentum</string>
+    <string name="feature_volume">Volume</string>
+    <string name="feature_btc_trend">BTC trend</string>
+    <string name="feature_fear_greed">Fear and Greed</string>
+    <string name="feature_other">Other</string>
+
+    <!-- news -->
+    <string name="news_relevant">Relevant</string>
+    <string name="news_all">All</string>
+    <string name="news_empty">No news yet.</string>
+    <string name="news_fear_greed">Fear and Greed Index</string>
+    <string name="news_market">Market</string>
+    <string name="news_pending">Waiting for AI analysis</string>
+    <string name="news_skipped">Not analysed (older news)</string>
+    <plurals name="news_sources_more">
+        <item quantity="one">+%1$d source</item>
+        <item quantity="other">+%1$d sources</item>
+    </plurals>
+
+    <!-- settings -->
+    <string name="settings_agent">Agent</string>
+    <string name="settings_exchange">Exchange</string>
+    <string name="settings_exchange_note">Fees, minimum orders and prices follow the chosen exchange. Each exchange has its own paper portfolio.</string>
+    <string name="settings_plan">Trading plan</string>
+    <string name="settings_risk">Risk</string>
+    <string name="settings_risk_limits">Risk limits</string>
+    <string name="settings_risk_summary">%1$s risk per trade · max positions: %2$d · stop at %3$s loss</string>
+    <string name="settings_coins">Coins</string>
+    <string name="settings_trailing">Trailing stop</string>
+    <string name="settings_trailing_desc">Moves the stop-loss up as the price rises</string>
+    <string name="settings_requires_news">Enter only on news</string>
+    <string name="settings_requires_news_desc">Buy only when fresh news supports it</string>
+    <string name="settings_without_llm">Trade without AI review</string>
+    <string name="settings_without_llm_desc">When no AI model is available, the probability model decides alone</string>
+    <string name="settings_discount">%1$s fee discount</string>
+    <string name="settings_discount_desc">Count fees as if paid with the exchange token (%1$s cheaper)</string>
+    <string name="settings_ai">Artificial intelligence</string>
+    <string name="settings_ai_models">AI models</string>
+    <string name="settings_portfolio">Portfolio</string>
+    <string name="settings_reset">Reset portfolio</string>
+    <string name="settings_reset_desc">Starts over with new paper money on the current exchange.</string>
+    <string name="settings_reset_text">All positions, trades and history on this exchange will be deleted and the portfolio starts again with:</string>
+    <string name="settings_reset_amount">Starting capital</string>
+    <string name="settings_reset_done">Portfolio reset.</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notify_trades">Trades</string>
+    <string name="settings_notify_agent">Agent status</string>
+    <string name="settings_notify_blocked">Notifications are turned off for TradeCortex.</string>
+    <string name="settings_notify_allow">Allow notifications</string>
+    <string name="settings_notify_note">The phone checks for news from the agent about every 30 minutes.</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">Phone language</string>
+    <string name="language_en">English</string>
+    <string name="language_sr">Srpski (latinica)</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version %1$s (%2$d)</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_sign_out_text">The agent keeps running on the server. Sign in again to see it.</string>
+    <string name="settings_delete_account">Delete account</string>
+    <string name="settings_delete_text">Your account, portfolios, decisions and AI keys will be permanently deleted. This cannot be undone.</string>
+    <string name="exchange_conflict_title">Open positions</string>
+    <string name="exchange_conflict_text">To switch to %1$s, the open positions on the current exchange must be sold first. Sell them all now?</string>
+    <string name="exchange_conflict_confirm">Sell and switch</string>
+    <string name="fee_taker">fee %1$s</string>
+    <string name="fee_maker_taker">maker %1$s, taker %2$s</string>
+    <string name="fee_maker">Maker fee</string>
+    <string name="fee_taker_label">Taker fee</string>
+    <string name="coins_note">The agent follows news and trades only these coins.</string>
+
+    <string name="plan_day">Day trading</string>
+    <string name="plan_week">Weekly</string>
+    <string name="plan_month">Monthly</string>
+    <string name="plan_quarter">Quarterly</string>
+    <string name="plan_half_year">Half-year</string>
+    <string name="plan_day_desc">Checks every 15 minutes, holds up to 1 day</string>
+    <string name="plan_week_desc">Checks every hour, holds up to 7 days</string>
+    <string name="plan_month_desc">Checks every 4 hours, holds up to 30 days</string>
+    <string name="plan_quarter_desc">Checks every 12 hours, holds up to 90 days</string>
+    <string name="plan_half_year_desc">Checks once a day, holds up to 6 months</string>
+
+    <string name="risk_conservative">Careful</string>
+    <string name="risk_moderate">Moderate</string>
+    <string name="risk_aggressive">Bold</string>
+    <string name="risk_custom">Custom</string>
+    <string name="risk_custom_active">Custom limits are in use. Pick a profile to go back to its values.</string>
+    <string name="risk_dialog_note">Values are percentages of the portfolio. The server checks the allowed ranges.</string>
+    <string name="risk_per_trade" formatted="false">Risk per trade (%)</string>
+    <string name="risk_max_position" formatted="false">Largest position (%)</string>
+    <string name="risk_max_open">Open positions at most</string>
+    <string name="risk_min_edge" formatted="false">Minimum edge over break-even (%)</string>
+    <string name="risk_daily_loss" formatted="false">Daily loss limit (%)</string>
+    <string name="risk_drawdown" formatted="false">Stop the agent after a loss of (%)</string>
+    <string name="risk_exposure" formatted="false">Most of the portfolio in positions (%)</string>
+
+    <!-- LLM models -->
+    <string name="llm_title">AI models</string>
+    <string name="llm_intro">The agent asks an AI model to review every buy. It uses your models in order; when one runs out of daily quota or credits it moves to the next. Without your own models it uses TradeCortex models.</string>
+    <string name="llm_admin_intro">System models analyse the news for everyone (role “analysis”) and review trades for users without their own models (role “decisions”).</string>
+    <string name="llm_status">Status</string>
+    <string name="llm_none_available">No AI model is available right now</string>
+    <string name="llm_use_system">Use TradeCortex models</string>
+    <string name="llm_use_system_desc">When yours are unavailable. Used today: %1$d of %2$d.</string>
+    <string name="llm_my_models">My models</string>
+    <string name="llm_system_models">System models</string>
+    <string name="llm_empty">You have no models of your own. That\'s fine: TradeCortex models are used.</string>
+    <string name="llm_admin_empty">No system models. Add at least one with the role “analysis” or the news will not be analysed.</string>
+    <string name="llm_order_note">Tap a model to see its quota, turn it off or move it.</string>
+    <string name="llm_add">Add model</string>
+    <string name="llm_edit">Edit model</string>
+    <string name="llm_get_gemini_key">Get a free Gemini API key</string>
+    <string name="llm_key_note">Keys are sent over HTTPS, stored encrypted on the server and never shown again.</string>
+    <string name="llm_delete_title">Delete model?</string>
+    <string name="llm_delete_text">%1$s and its key will be deleted.</string>
+    <string name="provider_gemini">Google Gemini</string>
+    <string name="provider_openai">OpenAI-compatible</string>
+    <string name="model_available">Available</string>
+    <string name="model_cooldown">Short pause</string>
+    <string name="model_exhausted">Quota used up</string>
+    <string name="model_invalid">Not working</string>
+    <string name="model_off">Off</string>
+    <string name="model_available_at">Available again %1$s</string>
+    <string name="model_invalid_reason">Problem: %1$s. Fix it with Edit.</string>
+    <string name="model_provider">Provider</string>
+    <string name="model_name">Model</string>
+    <string name="model_base_url">API address</string>
+    <string name="model_key">API key</string>
+    <string name="model_key_keep">Leave empty to keep %1$s</string>
+    <string name="model_label">Name (optional)</string>
+    <string name="model_role">Role</string>
+    <string name="model_calls_today">Calls / errors today</string>
+    <string name="model_last_used">Last used</string>
+    <string name="model_last_error">Last error: %1$s</string>
+    <string name="model_order">Order</string>
+    <string name="model_move_earlier">Move earlier</string>
+    <string name="model_move_later">Move later</string>
+    <string name="model_turn_off">Turn off</string>
+    <string name="model_turn_on">Turn on</string>
+    <string name="role_analysis">Analysis</string>
+    <string name="role_decision">Decisions</string>
+    <string name="role_both">Both</string>
+
+    <!-- admin -->
+    <string name="admin_title">Admin</string>
+    <string name="admin_open">Users, models, fees, sources</string>
+    <string name="admin_tab_overview">Overview</string>
+    <string name="admin_tab_users">Users</string>
+    <string name="admin_tab_models">Models</string>
+    <string name="admin_tab_usage">Usage</string>
+    <string name="admin_tab_exchanges">Exchanges</string>
+    <string name="admin_tab_sources">Sources</string>
+    <string name="admin_tab_config">Config</string>
+    <string name="admin_users_pending">Waiting for approval</string>
+    <string name="admin_users_approved">Approved users</string>
+    <string name="admin_agents_running">Agents running</string>
+    <string name="admin_news_today">News in the last 24 h</string>
+    <string name="admin_news_pending">News waiting for analysis</string>
+    <string name="admin_system_models">System models available</string>
+    <string name="admin_no_models_hint">Add a system model (Models tab), otherwise news is not analysed and the agents cannot trade.</string>
+    <string name="admin_user_meta">Joined %1$s · seen %2$s</string>
+    <string name="admin_user_role">Role</string>
+    <string name="admin_user_agent">Agent</string>
+    <string name="admin_user_llm">TradeCortex AI today</string>
+    <string name="admin_default">default</string>
+    <string name="admin_approve">Approve</string>
+    <string name="admin_block">Block</string>
+    <string name="admin_limit">Daily AI limit</string>
+    <string name="admin_limit_text">How many trade reviews with TradeCortex models %1$s may use per day.</string>
+    <string name="admin_limit_field">Reviews per day</string>
+    <string name="admin_limit_default">Use default</string>
+    <string name="admin_make_admin">Make admin</string>
+    <string name="admin_remove_admin">Remove admin</string>
+    <string name="admin_usage_empty">No AI calls in this period.</string>
+    <string name="admin_usage_system">system</string>
+    <string name="admin_usage_own">own key</string>
+    <string name="admin_usage_calls">Calls</string>
+    <string name="admin_usage_errors">errors</string>
+    <string name="admin_usage_tokens">Tokens in / out</string>
+    <string name="admin_fees_note">Fees are the exchanges\' base spot fees. Change them when an exchange changes its price list.</string>
+    <string name="admin_quote">Quote currency</string>
+    <string name="admin_enabled">Available to users</string>
+    <string name="admin_edit_fees">Edit fees</string>
+    <string name="admin_add_source">Add RSS source</string>
+    <string name="admin_source_meta">%1$s · every %2$d min · fetched %3$s</string>
+    <string name="admin_source_name">Name</string>
+    <string name="admin_source_url">RSS address (https)</string>
+    <string name="admin_source_interval">Check every (minutes)</string>
+    <string name="admin_auto_approve">Approve new users automatically</string>
+    <string name="admin_auto_approve_desc">Off: new users wait on the waiting list</string>
+    <string name="admin_per_day">TradeCortex AI reviews per user per day</string>
+    <string name="admin_per_day_hint">Default limit, can be changed per user</string>
+    <string name="admin_capital">Default starting capital</string>
+    <string name="admin_universe">Coins users can choose</string>
+    <string name="admin_default_symbols">Default coins for new users</string>
+    <string name="admin_terms_version">Terms version</string>
+    <string name="admin_terms_hint">Raise it and everyone must accept the terms again</string>
+    <string name="admin_min_version">Minimum app version code</string>
+    <string name="admin_min_version_hint">Older apps are asked to update</string>
+    <string name="admin_saved">Saved.</string>
+    <string name="user_approved">Approved</string>
+    <string name="user_blocked">Blocked</string>
+    <string name="user_pending">Waiting</string>
+
+    <!-- errors -->
+    <string name="error_generic">Something went wrong. Try again.</string>
+    <string name="error_network">No connection to the server. Check the internet and try again.</string>
+    <string name="error_server">The server has a problem. Try again in a few minutes.</string>
+    <string name="error_session">Your session has ended. Sign in again.</string>
+    <string name="error_sign_in">Google sign-in failed. Try again.</string>
+    <string name="error_positions_open">Sell the open positions first.</string>
+    <string name="error_exchange">The exchange could not be reached. Try again.</string>
+    <string name="error_terms_changed">The terms have changed. Read them again.</string>
+    <string name="error_validation">Check the values you entered.</string>
+    <string name="error_forbidden">Only the admin can do this.</string>
+
+    <!-- notifications -->
+    <string name="channel_trades">Trades</string>
+    <string name="channel_trades_desc">When the agent buys or sells</string>
+    <string name="channel_agent">Agent status</string>
+    <string name="channel_agent_desc">When the agent stops, pauses or has no AI model</string>
+    <string name="notif_buy_title">Bought %1$s</string>
+    <string name="notif_buy_text">%1$s at %2$s</string>
+    <string name="notif_sell_title">Sold %1$s</string>
+    <string name="notif_sell_text">At %1$s, result %2$s (%3$s)</string>
+    <string name="notif_agent_stopped_title">Agent stopped</string>
+    <string name="notif_agent_stopped_text">The loss limit was reached. Review your risk settings before starting it again.</string>
+    <string name="notif_daily_loss_title">Agent paused for today</string>
+    <string name="notif_daily_loss_text">Daily loss limit reached. New entries resume %1$s.</string>
+    <string name="notif_llm_title">No AI model available</string>
+    <string name="notif_llm_text">New entries wait until %1$s. Add your own model or turn on TradeCortex models.</string>
+</resources>

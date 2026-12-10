@@ -28,24 +28,58 @@ class MarketValue:
     label: str | None
 
 
+@dataclass(frozen=True)
+class Fetched:
+    data: list[RawItem] | MarketValue | None  # None: not modified since the last fetch (HTTP 304)
+    etag: str | None = None
+    last_modified: str | None = None
+
+
 class SourceError(Exception):
-    pass
+    def __init__(self, message: str, retry_after_s: float | None = None) -> None:
+        super().__init__(message)
+        self.retry_after_s = retry_after_s
 
 
-async def fetch(http: httpx.AsyncClient, kind: str, url: str, user_agent: str) -> list[RawItem] | MarketValue:
+async def fetch(
+    http: httpx.AsyncClient,
+    kind: str,
+    url: str,
+    user_agent: str,
+    etag: str | None = None,
+    last_modified: str | None = None,
+) -> Fetched:
+    """One request; with the validators of the previous answer the source can say "nothing new" (304)."""
+    headers = {"User-Agent": user_agent}
+    if etag:
+        headers["If-None-Match"] = etag
+    if last_modified:
+        headers["If-Modified-Since"] = last_modified
     try:
-        r = await http.get(url, headers={"User-Agent": user_agent}, timeout=TIMEOUT, follow_redirects=True)
+        r = await http.get(url, headers=headers, timeout=TIMEOUT, follow_redirects=True)
     except httpx.HTTPError as e:
         raise SourceError(f"network: {e}") from e
+    if r.status_code == 304:
+        return Fetched(None, etag, last_modified)
     if r.status_code != 200:
-        raise SourceError(f"HTTP {r.status_code}")
+        raise SourceError(f"HTTP {r.status_code}", _retry_after(r.headers.get("retry-after")))
     if kind == "rss":
-        return parse_rss(r.content)
-    if kind == "binance_announcements":
-        return parse_binance(r.json())
-    if kind == "fear_greed":
-        return parse_fear_greed(r.json())
-    raise SourceError(f"unknown kind {kind}")
+        data: list[RawItem] | MarketValue = parse_rss(r.content)
+    elif kind == "binance_announcements":
+        data = parse_binance(r.json())
+    elif kind == "fear_greed":
+        data = parse_fear_greed(r.json())
+    else:
+        raise SourceError(f"unknown kind {kind}")
+    return Fetched(data, r.headers.get("etag"), r.headers.get("last-modified"))
+
+
+def _retry_after(value: str | None) -> float | None:
+    """Retry-After in seconds; the HTTP-date form is ignored (the backoff covers it)."""
+    try:
+        return max(0.0, float(value)) if value else None
+    except ValueError:
+        return None
 
 
 def parse_rss(content: bytes) -> list[RawItem]:

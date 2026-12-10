@@ -2,18 +2,20 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 
 import httpx
 
-from tradecortex.clock import DAY, HOUR, Clock
+from tradecortex.clock import DAY, HOUR, MINUTE, Clock
 from tradecortex.db import Database
 from tradecortex.news import dedup
-from tradecortex.news.sources import MarketValue, RawItem, SourceError, fetch
+from tradecortex.news.sources import Fetched, MarketValue, RawItem, SourceError, fetch
 
 log = logging.getLogger(__name__)
 
 MAX_AGE_FOR_ANALYSIS = 12 * HOUR
+MAX_BACKOFF = 30 * MINUTE
 
 
 class NewsIngestor:
@@ -24,37 +26,52 @@ class NewsIngestor:
         self.user_agent = user_agent
 
     async def run_due(self) -> int:
-        """Fetch every due source; returns how many new items were stored."""
+        """Fetch every due source at once; returns how many new items were stored."""
         now = self.clock.now_ms()
         due = self.db.all(
-            "select * from news_sources where enabled = 1 and "
-            "(last_fetched_at is null or last_fetched_at + interval_s * 1000 <= ?)",
-            (now,),
+            "select * from news_sources where enabled = 1 and (next_fetch_at is null or next_fetch_at <= ?)", (now,)
         )
+        outcomes = await asyncio.gather(*(self._fetch(source) for source in due))
         stored = 0
-        for source in due:
-            try:
-                result = await fetch(self.http, source["kind"], source["url"], self.user_agent)
-            except (SourceError, ValueError) as e:
-                log.info("source %s failed: %s", source["name"], e)
+        for source, outcome in zip(due, outcomes, strict=True):
+            interval = source["interval_s"] * 1000
+            if isinstance(outcome, Exception):
+                fails = source["fail_count"] + 1
+                delay = min(interval * 2 ** min(fails, 6), max(MAX_BACKOFF, interval))
+                retry_after = getattr(outcome, "retry_after_s", None)
+                if retry_after:
+                    delay = max(delay, int(retry_after * 1000))
+                if fails == 1 or source["last_error"] != str(outcome)[:300]:
+                    log.info("source %s failed: %s", source["name"], outcome)
                 self.db.execute(
-                    "update news_sources set last_fetched_at = ?, last_error = ? where id = ?",
-                    (now, str(e)[:300], source["id"]),
+                    "update news_sources set last_fetched_at = ?, last_error = ?, fail_count = ?, next_fetch_at = ? "
+                    "where id = ?",
+                    (now, str(outcome)[:300], fails, now + delay, source["id"]),
                 )
                 continue
-            if isinstance(result, MarketValue):
+            if isinstance(outcome.data, MarketValue):
                 self.db.execute(
                     "insert into market_values(key, value, label, updated_at) values (?, ?, ?, ?) "
                     "on conflict(key) do update set value = excluded.value, label = excluded.label, "
                     "updated_at = excluded.updated_at",
-                    (result.key, result.value, result.label, now),
+                    (outcome.data.key, outcome.data.value, outcome.data.label, now),
                 )
-            else:
-                stored += self.store(source["id"], source["name"], result)
+            elif outcome.data is not None:
+                stored += self.store(source["id"], source["name"], outcome.data)
             self.db.execute(
-                "update news_sources set last_fetched_at = ?, last_error = null where id = ?", (now, source["id"])
+                "update news_sources set last_fetched_at = ?, last_error = null, fail_count = 0, next_fetch_at = ?, "
+                "etag = ?, last_modified = ? where id = ?",
+                (now, now + interval, outcome.etag, outcome.last_modified, source["id"]),
             )
         return stored
+
+    async def _fetch(self, source) -> Fetched | SourceError | ValueError:
+        try:
+            return await fetch(
+                self.http, source["kind"], source["url"], self.user_agent, source["etag"], source["last_modified"]
+            )
+        except (SourceError, ValueError) as e:
+            return e
 
     def store(self, source_id: int | None, source_name: str, items: list[RawItem]) -> int:
         now = self.clock.now_ms()

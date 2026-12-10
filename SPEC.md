@@ -178,7 +178,7 @@ Pravila tržišta (korak količine, min. količina, min. iznos naloga) dolaze iz
 | `half_year` | Polugodišnji | 24 h | 1d | 1w | 2,0 | 4,0 | 182 d | 10 d |
 
 ATR(14) na glavnom tf. `SL% = clamp(sl_mult × ATR / cena, 0,6%, 20%)`, `TP% = SL% × tp_mult / sl_mult`.
-Pored ciklusa, **jaka vest** (impact ≥ 4, confidence ≥ 0,6) odmah pokreće procenu za korisnike koji prate tu kovanicu (najviše jednom u 10 min po korisniku).
+Pored ciklusa, **svaka nova vest sa smerom** (bullish ili bearish) za kovanicu koju korisnik prati, ili za MARKET, odmah pokreće procenu (najviše jednom u minuti po korisniku). Kupovinu koju je AI odbio agent ne nudi ponovo u istom ciklusu dok ne stigne nova vest o toj kovanici, da ne troši dnevni AI budžet.
 
 ### 8.2 Signal iz vesti
 
@@ -264,14 +264,16 @@ Ako je iznos ispod min. iznosa berze, kandidat se preskače (`below_min_notional
 
 | `kind` | Izvor | Interval |
 |---|---|---|
-| `rss` | CoinDesk, Cointelegraph, Decrypt, The Block, Bitcoin Magazine, CryptoSlate, Kraken blog | 5 min |
-| `binance_announcements` | `binance.com/bapi/composite/v1/public/cms/article/list/query` (katalog 48: novi listinzi) | 2 min |
+| `rss` | CoinDesk, Cointelegraph, Decrypt, The Block, Bitcoin Magazine, CryptoSlate, Kraken blog | 1 min |
+| `binance_announcements` | `binance.com/bapi/composite/v1/public/cms/article/list/query` (katalog 48: novi listinzi) | 1 min |
 | `fear_greed` | `api.alternative.me/fng` | 1 h (vrednost, ne vest) |
 
-- Admin uključuje/isključuje izvore i dodaje RSS adrese u aplikaciji.
+- Svi izvori koji su na redu preuzimaju se istovremeno, sa `If-None-Match` / `If-Modified-Since` (izvor bez novog sadržaja odgovara 304, ništa se ne parsira).
+- Izvor koji ne odgovara ili vraća grešku (npr. 429) čeka 2, 4, 8, 16, pa najviše 30 min (ili duže, ako to traži `Retry-After`); prvi uspeh vraća redovni interval.
+- Admin uključuje/isključuje izvore i dodaje RSS adrese u aplikaciji (najmanji interval 1 min).
 - **Deduplikacija:** normalizovan naslov (mala slova, bez interpunkcije) → isti heš = ista vest; inače Jaccard sličnost reči ≥ 0,6 sa vestima iz poslednja 24 h → duplikat (`duplicate_of`), povećava `izvori_w`.
 - Vesti starije od 12 h pri prvom preuzimanju se samo upisuju, ne analiziraju.
-- **Analiza:** svakih 60 s, do 8 novih vesti po LLM pozivu (`analysis` lanac). Bez dostupnog modela vesti čekaju.
+- **Analiza:** odmah čim stignu nove vesti, inače svakih 60 s; do 8 novih vesti po LLM pozivu (`analysis` lanac). Bez dostupnog modela vesti čekaju. Od objave u izvoru do procene agenta prođe oko minut plus vreme LLM odgovora.
 - Reddit, X, Telegram: kasnije (§14). Instagram, TikTok, Facebook: ne (nema API-ja).
 
 ## 10. Model podataka (SQLite)

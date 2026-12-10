@@ -218,7 +218,7 @@ async def sources(svc: Svc, admin: Admin):
 class SourceIn(CamelModel):
     name: str = Field(min_length=1, max_length=60)
     url: str = Field(min_length=10, max_length=500)
-    interval_s: int = Field(default=300, ge=60, le=86_400)
+    interval_s: int = Field(default=60, ge=60, le=86_400)
 
 
 class SourceUpdate(CamelModel):
@@ -249,6 +249,9 @@ async def update_source(source_id: int, body: SourceUpdate, svc: Svc, admin: Adm
     if "enabled" in changes:
         changes["enabled"] = int(changes["enabled"])
     if changes:
+        changes.update(fail_count=0, next_fetch_at=None)  # an edited source is fetched on the next tick
+        if "url" in changes:
+            changes.update(etag=None, last_modified=None)
         columns = ", ".join(f"{k} = ?" for k in changes)
         svc.db.execute(f"update news_sources set {columns} where id = ?", (*changes.values(), source_id))  # noqa: S608
     return await sources(svc, admin)

@@ -152,6 +152,8 @@ class AgentEngine:
 
         final = [p for p in proposals if p.action == "sell"]
         for p in sorted((p for p in proposals if p.action == "buy"), key=lambda p: p.ev or 0, reverse=True):
+            if self._vetoed_without_new_news(user_id, p, plan.cadence_ms, now):
+                continue
             if not entries_allowed:
                 self._decision(user_id, portfolio["id"], p, "blocked", "daily_loss_pause", None, None, now)
                 continue
@@ -306,6 +308,18 @@ class AgentEngine:
             "news = excluded.news, features = excluded.features, updated_at = excluded.updated_at",
             (user_id, asset, symbol, price, p, p_be, ev, features.news, json.dumps(features.as_dict()), now),
         )
+
+    def _vetoed_without_new_news(self, user_id: int, p: Proposal, window_ms: int, now: int) -> bool:
+        """A buy the AI vetoed within the last cycle is not asked again until new news about the coin arrives.
+
+        News triggers runs every minute; without this the same proposal would use up the daily AI budget.
+        """
+        row = self.db.one(
+            "select news_ids from decisions where user_id = ? and symbol = ? and action = 'buy' and status = 'vetoed' "
+            "and created_at > ? order by id desc limit 1",
+            (user_id, p.symbol, now - window_ms),
+        )
+        return row is not None and set(p.news_ids) <= set(json.loads(row["news_ids"] or "[]"))
 
     def _decision(self, user_id, portfolio_id, p: Proposal, status, detail, model, reason, now) -> int:
         return self.db.insert(

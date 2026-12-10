@@ -17,7 +17,7 @@ from tradecortex.news.ingest import NewsIngestor
 
 log = logging.getLogger(__name__)
 
-TRIGGER_COOLDOWN = 10 * MINUTE
+TRIGGER_COOLDOWN = 1 * MINUTE
 
 
 class Scheduler:
@@ -39,6 +39,8 @@ class Scheduler:
         self.engine = engine
         self.portfolios = portfolios
         self._tasks: list[asyncio.Task] = []
+        # set to run a loop now instead of after its pause: new news → analysis → agent
+        self._wake = {"analysis": asyncio.Event(), "agent": asyncio.Event()}
 
     def start(self) -> None:
         self._tasks = [
@@ -63,7 +65,15 @@ class Scheduler:
                 raise
             except Exception:  # noqa: BLE001 - a loop must survive any single failure
                 log.exception("%s loop failed", name)
-            await asyncio.sleep(every_s)
+            wake = self._wake.get(name)
+            if wake is None:
+                await asyncio.sleep(every_s)
+                continue
+            try:
+                await asyncio.wait_for(wake.wait(), every_s)
+            except TimeoutError:
+                pass
+            wake.clear()
 
     # -- ticks ---------------------------------------------------------------------------------------
 
@@ -71,17 +81,18 @@ class Scheduler:
         stored = await self.ingestor.run_due()
         if stored:
             log.info("stored %d news items", stored)
+            self._wake["analysis"].set()
 
     async def analysis_tick(self) -> None:
         for _ in range(5):  # catch up after a burst: a few batches per minute at most
-            analysed, strong = await self.analyzer.run_once()
-            if strong:
-                self.trigger(strong)
+            analysed, moved = await self.analyzer.run_once()
+            if moved:
+                self.trigger(moved)
             if not analysed:
                 return
 
     def trigger(self, assets: set[str]) -> None:
-        """Strong news: evaluate users following these coins now (once per 10 min per user)."""
+        """New bullish or bearish news: evaluate users following these coins now (at most once a minute per user)."""
         now = self.clock.now_ms()
         rows = self.db.all(
             "select s.user_id, s.symbols, s.last_triggered_at from user_settings s join users u on u.id = s.user_id "
@@ -94,6 +105,7 @@ class Scheduler:
                     "update user_settings set next_run_at = ?, last_triggered_at = ? where user_id = ?",
                     (now, now, r["user_id"]),
                 )
+                self._wake["agent"].set()
 
     async def agent_tick(self) -> None:
         now = self.clock.now_ms()

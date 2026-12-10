@@ -14,8 +14,6 @@ log = logging.getLogger(__name__)
 
 BATCH_SIZE = 8
 MAX_ATTEMPTS = 3
-STRONG_IMPACT = 4
-STRONG_CONFIDENCE = 0.6
 
 
 class NewsAnalyzer:
@@ -32,7 +30,7 @@ class NewsAnalyzer:
         )
 
     async def run_once(self) -> tuple[int, set[str]]:
-        """Analyse one batch. Returns (items analysed, assets with a strong new signal)."""
+        """Analyse one batch. Returns (items analysed, assets or MARKET with a new bullish or bearish signal)."""
         rows = self.db.all(
             "select * from news_items where analysis_status = 'pending' and duplicate_of is null "
             "order by published_at desc limit ?",
@@ -64,7 +62,7 @@ class NewsAnalyzer:
             return 0, set()
 
         now = self.clock.now_ms()
-        strong: set[str] = set()
+        moved: set[str] = set()
         analysed = 0
         with self.db.transaction():
             for r in rows:
@@ -97,6 +95,6 @@ class NewsAnalyzer:
                         "values (?, ?, ?, ?, ?, ?)",
                         (r["id"], s.asset, s.direction, s.impact, s.confidence, r["published_at"]),
                     )
-                    if s.direction and s.impact >= STRONG_IMPACT and s.confidence >= STRONG_CONFIDENCE:
-                        strong.add(s.asset)
-        return analysed, strong
+                    if s.direction:
+                        moved.add(s.asset)
+        return analysed, moved

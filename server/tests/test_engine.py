@@ -90,6 +90,34 @@ async def test_llm_veto_blocks_the_trade(svc, clock, market, llm):
     assert svc.db.scalar("select count(*) from positions") == 0
 
 
+async def test_vetoed_buy_is_not_asked_again_until_new_news(svc, clock, market, llm):
+    uid = setup_user(svc, clock, market)
+    bullish_news(svc, clock)
+    add_decision_model(svc)
+    llm.responder = lambda call: gemini_text({"decisions": [{"id": "ETH-buy", "approve": False, "reason": "Priced in."}]})
+    await svc.engine.evaluate(uid)
+    calls = len(llm.calls)
+
+    clock.advance(2 * MINUTE)  # a news-triggered run with nothing new about ETH
+    await svc.engine.evaluate(uid)
+    assert len(llm.calls) == calls
+    assert svc.db.scalar("select count(*) from decisions") == 1
+
+    clock.advance(2 * MINUTE)
+    nid = svc.db.insert(
+        "insert into news_items(source_name, title, title_hash, published_at, fetched_at, analysis_status, relevant, "
+        "novelty, llm_summary) values ('t', 'More ETH news', 'h2', ?, ?, 'done', 1, 'new', 'Bullish.')",
+        (clock.now_ms(), clock.now_ms()),
+    )
+    svc.db.insert(
+        "insert into news_signals(news_id, asset, direction, impact, confidence, published_at) values (?, 'ETH', 1, 3, 0.8, ?)",
+        (nid, clock.now_ms()),
+    )
+    await svc.engine.evaluate(uid)
+    assert len(llm.calls) == calls + 1
+    assert svc.db.scalar("select count(*) from decisions") == 2
+
+
 async def test_without_llm_entries_wait_and_the_user_is_told(svc, clock, market):
     uid = setup_user(svc, clock, market)
     bullish_news(svc, clock)

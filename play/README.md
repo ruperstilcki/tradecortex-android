@@ -6,7 +6,7 @@ Server (Oracle, Cloudflare Tunnel, Google prijava, Gemini ključ) je opisan u [.
 | Šta | Gde |
 |---|---|
 | Naziv, kratak i pun opis | `listing/<jezik>/title.txt`, `short_description.txt`, `full_description.txt` |
-| Ikonica 512×512, baner 1024×500, snimci ekrana | `listing/en-US/images/` (napraviti, vidi korak 4.3) |
+| Ikonica 512×512, baner 1024×500, snimci ekrana | `listing/en-US/images/` (vidi korak 4.4) |
 | „Šta je novo“ za sledeće izdanje | `whatsnew/whatsnew-en-US` (najviše 500 znakova) |
 | Pravne stranice | `site/` (politika privatnosti, uslovi, brisanje naloga) |
 
@@ -65,7 +65,7 @@ keyPassword=<lozinka>
 1. Telefon na USB-u (Developer options → USB debugging): `./gradlew installDebug`. Prijavi se adresom koja je u `TC_ADMIN_EMAILS`: ona je odmah odobrena i admin.
 2. Podešavanja → Admin → **Models** → Add model: Google Gemini, ključ iz AI Studio-a, uloga **analysis** (vesti). Drugi model (može isti ključ) sa ulogom **decisions** (provera kupovina). Bez sistemskog modela vesti se ne analiziraju i agent ne kupuje.
 3. Na telefonu (ili u emulatoru) se jednom prijavi nalogom za recenzente `ruperstilcki.review@gmail.com`, pa ga sa admin naloga odobri: Admin → **Users** → Approve. Google-ov recenzent mora odmah da uđe, a novi nalozi inače čekaju na listi.
-4. Snimci ekrana za prodavnicu (1080×2400, bez lažnih podataka): pusti agenta da radi dan-dva, pa snimi Pregled, Odluke, Šanse sada, Vesti i AI modele. Ikonica 512×512 i baner 1024×500 tek treba da se naprave.
+4. Snimci ekrana za prodavnicu (bez lažnih podataka) su u `listing/en-US/images/phoneScreenshots/`. Play prima najviše odnos 2:1, pa se telefon od 1080×2400 privremeno prebaci na 1080×2160: `adb shell wm size 1080x2160`, snimanje `adb exec-out screencap -p > N_ime.png`, na kraju `adb shell wm size reset`. Kad agent napravi odluke i trgovine, dodaj i te ekrane. Ikonica (`icon.png`, 512×512) i baner (`featureGraphic.png`, 1024×500) su nacrtani iz ikonice aplikacije.
 
 ## 5. Play Console i prvo izdanje
 
@@ -75,7 +75,7 @@ keyPassword=<lozinka>
 4. **App content**:
    - **Privacy policy**: `https://ruperstilcki.github.io/tradecortex-android/play/site/privacy.html`
    - **App access** („Sign-in details“): All or some functionality is restricted → **+ Add new instructions**. Adresa `ruperstilcki.review@gmail.com` i njena lozinka (upisuješ je ti, ne šalji je nikome), uz uputstvo:
-     „Tap ‘Continue with Google’ and sign in with the Google account above. Confirm you are 18+ and accept the terms; the account is already approved. The Overview tab shows the agent: tap ‘Start agent’. All trading is simulated (paper money).“
+     „Tap ‘Sign in with Google’ and sign in with the Google account above. Confirm you are 18+ and accept the terms; the account is already approved. The Overview tab shows the agent: tap ‘Start agent’. All trading is simulated (paper money).“
    - **Ads**: **No, my app does not contain ads**.
    - **Content rating** (upitnik): kategorija „All other app types“; nema nasilja, kockanja, korisničke komunikacije ni deljenja lokacije. Trgovina je simulacija, ne kockanje.
    - **Target audience**: samo **18 and over**.

@@ -105,6 +105,25 @@ def test_news_score_decays_and_market_news_counts_less_for_alts():
     assert news_score([fresh], "BTC", now, half_life).value == 0
 
 
+def test_news_item_tagged_with_coin_and_market_counts_once():
+    now = 1_000 * HOUR
+    half_life = 12 * HOUR
+    btc = NewsSignal(7, "BTC", -1, 4, 0.85, now, "new", 0)
+    market = NewsSignal(7, "MARKET", -1, 4, 0.85, now, "new", 0)
+    alone = news_score([btc], "BTC", now, half_life)
+    both = news_score([btc, market], "BTC", now, half_life)
+    assert both.raw == pytest.approx(alone.raw)
+    assert both.news_ids == (7,)
+    # the coin's own signal wins over the MARKET signal of the same item, even when weaker
+    weak_own = NewsSignal(8, "ETH", 1, 1, 0.5, now, "new", 0)
+    strong_market = NewsSignal(8, "MARKET", -1, 5, 1.0, now, "new", 0)
+    assert news_score([strong_market, weak_own], "ETH", now, half_life).raw > 0
+    # other coins still get the item through MARKET
+    market_only = news_score([market], "ETH", now, half_life).raw
+    assert market_only < 0
+    assert news_score([btc, market], "ETH", now, half_life).raw == pytest.approx(market_only)
+
+
 def test_priced_in_discounts_news_after_the_move():
     assert priced_in(0.8, 100, 100, 1) == 0
     assert priced_in(0.8, 103, 100, 1) == pytest.approx(1.0)

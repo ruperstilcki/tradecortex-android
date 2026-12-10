@@ -193,6 +193,8 @@ S = Σ smer × (impact/5) × confidence × novelty_w × 0,5^(starost/poluživot)
 news = tanh(1,5 × S)
 ```
 
+Jedna vest ulazi u S za kovanicu A samo jednom: sa signalom za A ako ga vest ima, inače sa MARKET signalom. LLM često istu vest označi i kovanicom i sa MARKET, pa bi se inače ista vest računala dva puta.
+
 **„Već uračunato u cenu“:** `r = (cena_sada − cena_u_trenutku_vesti) / ATR` (cena iz sveće u kojoj je vest objavljena, najstarija vest koja doprinosi).
 Ako `news > 0`: `priced_in = clamp((r − 0,5) / 2,5, 0, 1)`; ako `news < 0`: isto sa `−r`. `news_eff = news × (1 − priced_in)`.
 

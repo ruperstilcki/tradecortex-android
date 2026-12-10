@@ -69,14 +69,17 @@ class NewsScore:
 
 
 def news_score(signals: Sequence[NewsSignal], asset: str, now_ms: int, half_life_ms: int) -> NewsScore:
-    total = 0.0
-    earliest: int | None = None
-    ids: list[int] = []
+    """One signal per news item counts for a coin: its own signal if the item has one, else the MARKET signal.
+
+    The analysis often tags a news item both with a coin and with MARKET; adding both would count the
+    same news twice for that coin.
+    """
+    chosen: dict[int, tuple[bool, float, int]] = {}  # news_id -> (own signal, contribution, published_at)
     for s in signals:
         if s.asset == asset:
-            w_asset = 1.0
+            own, w_asset = True, 1.0
         elif s.asset == "MARKET":
-            w_asset = MARKET_WEIGHT_BTC if asset == "BTC" else MARKET_WEIGHT_ALT
+            own, w_asset = False, MARKET_WEIGHT_BTC if asset == "BTC" else MARKET_WEIGHT_ALT
         else:
             continue
         if s.direction == 0:
@@ -93,11 +96,12 @@ def news_score(signals: Sequence[NewsSignal], asset: str, now_ms: int, half_life
         )
         if abs(contribution) < 0.01:
             continue
-        total += contribution
-        if s.news_id not in ids:
-            ids.append(s.news_id)
-        earliest = s.published_at if earliest is None else min(earliest, s.published_at)
-    return NewsScore(math.tanh(NEWS_SCALE * total), total, earliest, tuple(ids))
+        prev = chosen.get(s.news_id)
+        if prev is None or (own, abs(contribution)) > (prev[0], abs(prev[1])):
+            chosen[s.news_id] = (own, contribution, s.published_at)
+    total = sum(c for _, c, _ in chosen.values())
+    earliest = min((t for _, _, t in chosen.values()), default=None)
+    return NewsScore(math.tanh(NEWS_SCALE * total), total, earliest, tuple(chosen))
 
 
 def priced_in(news: float, price_now: float, price_at_news: float | None, atr: float | None) -> float:

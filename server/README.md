@@ -32,17 +32,23 @@ Redosled je i u ROADMAP faza 6. Svaki korak je ručni posao u pregledaču.
 ### 1. Oracle Cloud (besplatan server)
 
 1. Napravi nalog na cloud.oracle.com. **Home region biraj u EU** (npr. Frankfurt, Amsterdam, Stockholm, Milan): ne može se kasnije promeniti, a Binance blokira US adrese.
-2. Billing → Upgrade to **Pay As You Go**. I dalje plaćaš 0 € dok si u Always Free limitima, ali mašina se ne gasi zbog neaktivnosti.
-3. Compute → Instances → Create: Image **Ubuntu 24.04**, Shape **VM.Standard.A1.Flex** (Ampere ARM), 2 OCPU, 12 GB RAM. Sačuvaj SSH ključ.
+2. Ostaje besplatan nalog, **bez Pay As You Go** (odluka 8. dec 2026). Bez njega ništa ne može da se naplati: kad prođe 30 dana probe ili se potroši 300 $ bonusa, plaćene usluge prestaju, a Always Free ostaje.
+   Pay As You Go (☰ → Billing & Cost Management → Upgrade and Manage Payment; privremena autorizacija 100 $, dan-dva) uzimamo tek ako stigne mejl da je mašina neaktivna ili ako A1 kapaciteta nema; tada prvo podesi budžet sa upozorenjem na 1 $.
+   Bonus od 300 $ dok traje: OCI Generative AI kao dodatni sistemski model (tip `openai`, adresa `https://inference.generativeai.<region>.oci.oraclecloud.com/openai/v1`, API ključ). Kad bonus istekne, model prestaje da radi i lanac prelazi na Gemini.
+3. Compute → Instances → Create: Image **Canonical Ubuntu 26.04** (ne Minimal; Docker ga zvanično podržava i na ARM-u), Shape **VM.Standard.A1.Flex** (Ampere ARM), 2 OCPU, 12 GB RAM. Sačuvaj SSH ključ.
    Ako piše „Out of capacity“, probaj drugi Availability Domain ili kasnije.
 4. Na mašini (SSH): instaliraj Docker: `curl -fsSL https://get.docker.com | sh && sudo usermod -aG docker $USER`, pa se ponovo prijavi.
 5. Nijedan port ne treba otvarati: saobraćaj ide kroz Cloudflare Tunnel.
 
 ### 2. Domen i Cloudflare Tunnel
 
-1. Kupi domen (npr. `tradecortex.com`) na Cloudflare Registrar-u ili ga prebaci na Cloudflare DNS.
-2. Cloudflare → Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared → ime `tradecortex`. Kopiraj **token** (dugačak niz posle `--token`).
-3. Public Hostname: subdomain `api`, domain tvoj domen, Service **HTTP**, URL **`api:8000`**.
+1. Kupi domen na Cloudflare Registrar-u (dash.cloudflare.com, email mora biti potvrđen): **Domain Registration → Register Domains** → pretraga → **Purchase**.
+   **Payment option: 1 year**, kontakt podaci (u javnom WHOIS-u su sakriveni), plaćanje → **Complete purchase**. Cloudflare naplaćuje samo cenu registra, bez marže.
+2. Odmah posle kupovine: **Manage Domains** → domen → isključi **Auto-renew** (podrazumevano je uključen; mora se isključiti najkasnije 30 dana pre isteka).
+   Potvrdi i ICANN mejl za verifikaciju registranta, inače registar blokira domen.
+   Bez auto-renew Cloudflare ništa ne naplaćuje: šalje podsetnike, posle isteka domen još 40 dana može ručno da se obnovi, a posle 75 dana se oslobađa.
+3. Cloudflare (nivo naloga, ne domena) → **Networking → Tunnels → Create Tunnel** → ime `tradecortex` → okruženje **Docker**. Kopiraj **token** (dugačak niz posle `--token`) u fajl, ne u chat.
+4. Tunel → **Routes → Add route → Published application**: subdomain `api`, domain tvoj domen, Service URL **`http://api:8000`**; HTTP Host Header ostaje prazan.
 
 ### 3. Google prijava
 
@@ -73,7 +79,7 @@ Ažuriranje: `git pull && docker compose up -d --build`.
 ```bash
 crontab -e
 # svaki dan u 03:15, čuva 7 dana u data/backups
-15 3 * * * cd ~/tradecortex-android/server && docker compose exec -T api python -m tradecortex.backup /data/backups 7
+15 3 * * * cd $HOME/tradecortex-android/server && docker compose exec -T api python -m tradecortex.backup /data/backups 7 >> backup.log 2>&1
 ```
 
 ## Selidba na drugi server

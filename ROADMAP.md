@@ -4,7 +4,8 @@
 > Faze idu redom, a svaka se završava nečim što radi.
 > **Trenutno (7. 12. 2026):** faze 0–5 su gotove i proverene: 56 testova servera, 9 Android testova, živa provera na 4 berze
 > (prava mock kupovina SOL/USDT), aplikacija na emulatoru protiv lokalnog servera, lint bez grešaka, release sa R8.
-> **Sledeće:** faza 6, tvoji koraci u `server/README.md`, pa faza 7 (`play/README.md`).
+> **10. 12. 2026:** server radi na https://api.tradecortex.dev (privremena Oracle mašina iz probnog kredita), prijava i sistemski modeli rade sa telefona.
+> **Sledeće:** faza 7 (`play/README.md`); paralelno besplatna A1 mašina (skripta pokušava) i selidba pre ~7. 1. 2027.
 
 | Faza | Cilj | Status |
 |---|---|---|
@@ -79,12 +80,13 @@
 
 Uputstvo korak po korak: `server/README.md`.
 
-- [ ] **Ti:** Oracle Cloud nalog (EU region), Pay-As-You-Go, ARM A1 mašina (Ubuntu)
-- [ ] **Ti:** domen (npr. tradecortex.com) na Cloudflare-u, Cloudflare Tunnel → `api.<domen>`
-- [ ] **Ti:** Google Cloud projekat TradeCortex: OAuth Web klijent + Android klijenti (debug, upload, Play App Signing SHA-1)
-- [ ] **Ti:** Gemini API ključ (Google AI Studio) za sistemske modele
-- [ ] Docker na serveru, `.env`, `docker compose up -d`, provera `https://api.<domen>/health`
-- [ ] Dnevna rezervna kopija baze
+- [x] **Ti:** Oracle Cloud nalog (Frankfurt), bez Pay As You Go
+- [ ] ARM A1 mašina: Frankfurt nema kapaciteta, skripta `~/.oci/launch-a1` pokušava 1 OCPU / 6 GB. Do tada radi privremena E5 mašina iz probnog kredita (ističe ~7. 1. 2027, selidba pre toga)
+- [x] **Ti:** domen tradecortex.dev (godinu dana, bez automatske obnove), Cloudflare Tunnel → `api.tradecortex.dev`
+- [x] **Ti:** Google Cloud projekat TradeCortex: OAuth Web klijent + Android debug klijent (upload i Play App Signing SHA-1 u fazi 7)
+- [x] **Ti:** Gemini API ključ (projekat „TradeCortex AI“, besplatni nivo); sistemski modeli gemini-3.5-flash-lite, gemini-3.8-flash, gemini-4-hydrogen
+- [x] Docker na serveru, `.env`, `docker compose up -d`, `https://api.tradecortex.dev/health` odgovara
+- [x] Dnevna rezervna kopija baze (cron 03:15 UTC, 7 dana)
 
 **Gotovo kad:** prijava sa telefona radi, admin dodaje sistemski model, agent analizira vesti i pravi mock trgovine.
 
@@ -93,7 +95,8 @@ Uputstvo korak po korak: `server/README.md`.
 - [x] `play/`: listing (en, sr), pravne stranice (privatnost, uslovi, brisanje naloga), uputstvo
 - [ ] **Ti:** GitHub repo `tradecortex-android` (javan) i GitHub Pages za pravne stranice
 - [ ] Ikonica 512×512, baner 1024×500 i snimci ekrana sa pravim podacima
-- [ ] Upload ključ, prvo ručno izdanje, CI tajne, `PLAY_TRACK=alpha`
+- [x] Upload ključ (`upload-keystore.jks` + `keystore.properties`, van git-a); potpisan `bundleRelease` radi
+- [ ] Prvo ručno izdanje, CI tajne, `PLAY_TRACK=alpha`
 - [ ] Data safety, Content rating, Target audience 18+, Financial features deklaracija
 - [ ] Testeri (12, 14 dana); admin ih odobrava u aplikaciji
 

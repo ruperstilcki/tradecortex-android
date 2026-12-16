@@ -222,11 +222,11 @@
     <string name="plan_month">Mesečno</string>
     <string name="plan_quarter">Kvartalno</string>
     <string name="plan_half_year">Polugodišnje</string>
-    <string name="plan_day_desc">Proverava na 15 minuta, drži najviše 1 dan</string>
-    <string name="plan_week_desc">Proverava na sat vremena, drži najviše 7 dana</string>
-    <string name="plan_month_desc">Proverava na 4 sata, drži najviše 30 dana</string>
-    <string name="plan_quarter_desc">Proverava na 12 sati, drži najviše 90 dana</string>
-    <string name="plan_half_year_desc">Proverava jednom dnevno, drži najviše 6 meseci</string>
+    <string name="plan_day_desc">Proverava na 15 minuta i odmah posle vesti, drži najviše 1 dan</string>
+    <string name="plan_week_desc">Proverava na sat vremena i odmah posle vesti, drži najviše 7 dana</string>
+    <string name="plan_month_desc">Proverava na 4 sata i odmah posle vesti, drži najviše 30 dana</string>
+    <string name="plan_quarter_desc">Proverava na 12 sati i odmah posle vesti, drži najviše 90 dana</string>
+    <string name="plan_half_year_desc">Proverava jednom dnevno i odmah posle vesti, drži najviše 6 meseci</string>
 
     <string name="risk_conservative">Oprezno</string>
     <string name="risk_moderate">Umereno</string>

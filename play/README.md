@@ -94,7 +94,12 @@ keyPassword=<lozinka>
    # app/build/outputs/bundle/release/app-release.aab
    ```
    Test and release → Testing → **Closed testing** → Closed testing – Alpha → Manage track: Countries / regions, Testers (lista sa 12+ testera), pa **Create new release** → otpremi AAB → Next → Save → Publishing overview → **Send changes for review**.
-6. Posle otpremanja: Play Console → **Protected with Play** → Play Store protection → Manage Play app signing → **App signing key certificate**: svaki SHA-1 koji tu piše (classical, PQC i ključ za Android 16 i starije) dodaj u Google Cloud kao poseban **Android** klijent za `app.tradecortex`. Bez toga prijava ne radi u verziji sa Play-a.
+6. Posle otpremanja: Play Console → **Protected with Play** → Play Store protection → Manage Play app signing → **App signing key certificate**: svaki SHA-1 koji tu piše (classical, PQC i ključ za Android 16 i starije) dodaj u Google Cloud kao poseban **Android** klijent za `app.tradecortex`. Bez toga prijava ne radi u verziji sa Play-a: Google odbije posle izbora naloga (u logu „This android application is not registered to use OAuth2.0“, pa „[16] Account reauth failed.“).
+   Provera na telefonu sa verzijom sa Play-a (pokazuje otisak koji Google zaista proverava; Android 16 dobija ključ „za Android 16 i starije“):
+   ```bash
+   adb pull $(adb shell pm path app.tradecortex | sed -n 's/^package://p' | grep base.apk) /tmp/play-base.apk
+   JAVA_HOME=/snap/android-studio/current/jbr PATH=/snap/android-studio/current/jbr/bin:$PATH ~/Android/Sdk/build-tools/36.0.0/apksigner verify --print-certs /tmp/play-base.apk | grep SHA-1
+   ```
 7. Lični developer nalog: pre produkcije je obavezno **zatvoreno testiranje sa najmanje 12 testera, 14 dana zaredom**. Testere odobravaš u Admin → Users (ili uključi Admin → Config → „Approve new users automatically“).
 
 ## 6. Automatsko slanje sa GitHub-a

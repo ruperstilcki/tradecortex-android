@@ -224,11 +224,11 @@
     <string name="plan_month">Monthly</string>
     <string name="plan_quarter">Quarterly</string>
     <string name="plan_half_year">Half-year</string>
-    <string name="plan_day_desc">Checks every 15 minutes, holds up to 1 day</string>
-    <string name="plan_week_desc">Checks every hour, holds up to 7 days</string>
-    <string name="plan_month_desc">Checks every 4 hours, holds up to 30 days</string>
-    <string name="plan_quarter_desc">Checks every 12 hours, holds up to 90 days</string>
-    <string name="plan_half_year_desc">Checks once a day, holds up to 6 months</string>
+    <string name="plan_day_desc">Checks every 15 minutes and right after news, holds up to 1 day</string>
+    <string name="plan_week_desc">Checks every hour and right after news, holds up to 7 days</string>
+    <string name="plan_month_desc">Checks every 4 hours and right after news, holds up to 30 days</string>
+    <string name="plan_quarter_desc">Checks every 12 hours and right after news, holds up to 90 days</string>
+    <string name="plan_half_year_desc">Checks once a day and right after news, holds up to 6 months</string>
 
     <string name="risk_conservative">Careful</string>
     <string name="risk_moderate">Moderate</string>

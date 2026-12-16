@@ -48,6 +48,7 @@ import app.tradecortex.AppContainer
 import app.tradecortex.R
 import app.tradecortex.TradeCortexApp
 import app.tradecortex.data.ApiException
+import app.tradecortex.data.SignInException
 import kotlinx.coroutines.CancellationException
 
 /** A ViewModel built from the app's container and the screen's saved state. */
@@ -82,7 +83,13 @@ fun <T> Result<T>.toLoad(): Load<T> = fold({ Load.Ready(it) }, { Load.Error(Labe
 /** The error text for a failed action, with the server's explanation for validation errors. */
 fun errorText(context: Context, e: Throwable): String {
     val base = context.getString(Labels.error(e))
-    return if (e is ApiException && e.code == "validation" && e.message.isNotBlank()) "$base (${e.message})" else base
+    // Google's reason helps when a tester reports a failed sign-in.
+    val detail = when {
+        e is ApiException && e.code == "validation" -> e.message
+        e is SignInException -> e.message
+        else -> null
+    }
+    return if (!detail.isNullOrBlank()) "$base ($detail)" else base
 }
 
 @Composable

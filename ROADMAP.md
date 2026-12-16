@@ -5,7 +5,7 @@
 > **Trenutno (7. 12. 2026):** faze 0–5 su gotove i proverene: 56 testova servera, 9 Android testova, živa provera na 4 berze
 > (prava mock kupovina SOL/USDT), aplikacija na emulatoru protiv lokalnog servera, lint bez grešaka, release sa R8.
 > **10. 12. 2026:** server radi na https://api.tradecortex.dev (privremena Oracle mašina iz probnog kredita), prijava i sistemski modeli rade sa telefona.
-> **Sledeće:** čeka se Google-ov pregled prvog izdanja, pa testeri (12 × 14 dana); paralelno besplatna A1 mašina (skripta pokušava) i selidba pre ~7. 1. 2027.
+> **Sledeće:** prvo izdanje je odobreno i prijava sa Play-a radi; skupljaju se testeri (12 × 14 dana); paralelno besplatna A1 mašina (skripta pokušava) i selidba pre ~7. 1. 2027.
 
 | Faza | Cilj | Status |
 |---|---|---|
@@ -96,9 +96,9 @@ Uputstvo korak po korak: `server/README.md`.
 - [x] GitHub repo `ruperstilcki/tradecortex-android` (javan) i GitHub Pages za pravne stranice
 - [x] Ikonica 512×512, baner 1024×500 i 5 snimaka ekrana sa pravim podacima (dodati Odluke i Trgovine kad ih bude)
 - [x] Upload ključ (`upload-keystore.jks` + `keystore.properties`, van git-a); potpisan `bundleRelease` radi
-- [x] Google prijava za upload ključ i oba Play ključa (klasični i PQC); OAuth aplikacija objavljena (In production)
-- [x] Prvo ručno izdanje 0.1.0 (versionCode 1) na Closed testing – Alpha, poslato na pregled 10. 12. 2026
-- [x] CI tajne, `PLAY_TRACK=alpha`, `PLAY_RELEASE_STATUS=draft` (obrisati posle prvog odobrenja)
+- [x] Google prijava za upload ključ i Play ključeve (klasični, PQC i ključ za Android 16 i starije, dodat 16. 12. 2026 posle neuspele prijave sa Play-a); OAuth aplikacija objavljena (In production)
+- [x] Prvo ručno izdanje 0.1.0 (versionCode 1) na Closed testing – Alpha, poslato na pregled 10. 12. 2026, odobreno do 16. 12.; 0.1.1 ide preko CI-ja
+- [x] CI tajne, `PLAY_TRACK=alpha`; `PLAY_RELEASE_STATUS` obrisan posle prvog odobrenja (16. 12. 2026), pa CI šalje izdanja testerima
 - [x] Sign-in details (nalog za recenzente odobren), Data safety, Content rating, Target audience 18+, Financial features
 - [ ] Testeri (12, 14 dana); admin ih odobrava u aplikaciji
 

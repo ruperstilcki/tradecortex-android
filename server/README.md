@@ -29,14 +29,12 @@ docker run --rm -v "$PWD":/w -w /w -u "$(id -u):$(id -g)" -e HOME=/tmp python:3.
 
 Redosled je i u ROADMAP faza 6. Svaki korak je ručni posao u pregledaču.
 
-### 1. Oracle Cloud (besplatan server)
+### 1. Oracle Cloud
 
 1. Napravi nalog na cloud.oracle.com. **Home region biraj u EU** (npr. Frankfurt, Amsterdam, Stockholm, Milan): ne može se kasnije promeniti, a Binance blokira US adrese.
-2. Ostaje besplatan nalog, **bez Pay As You Go** (odluka 8. dec 2026). Bez njega ništa ne može da se naplati: kad prođe 30 dana probe ili se potroši 300 $ bonusa, plaćene usluge prestaju, a Always Free ostaje.
-   Pay As You Go (☰ → Billing & Cost Management → Upgrade and Manage Payment; privremena autorizacija 100 $, dan-dva) uzimamo tek ako stigne mejl da je mašina neaktivna ili ako A1 kapaciteta nema; tada prvo podesi budžet sa upozorenjem na 1 $.
+2. Nalog je **bez Pay As You Go** (odluka 8. dec 2026). Bez njega ništa ne može da se naplati: kad prođe 30 dana probe ili se potroši 300 $ bonusa, plaćene usluge prestaju.
    Bonus od 300 $ dok traje: OCI Generative AI kao dodatni sistemski model (tip `openai`, adresa `https://inference.generativeai.<region>.oci.oraclecloud.com/openai/v1`, API ključ). Kad bonus istekne, model prestaje da radi i lanac prelazi na Gemini.
-3. Compute → Instances → Create: Image **Canonical Ubuntu 26.04** (ne Minimal; Docker ga zvanično podržava i na ARM-u), Shape **VM.Standard.A1.Flex** (Ampere ARM), 2 OCPU, 12 GB RAM. Sačuvaj SSH ključ.
-   Ako piše „Out of capacity“, probaj drugi Availability Domain ili kasnije.
+3. Compute → Instances → Create: Image **Canonical Ubuntu 26.04** (ne Minimal), Shape **VM.Standard.E5.Flex**, 1 OCPU, 6 GB RAM (iz probnog kredita). Sačuvaj SSH ključ.
 4. Na mašini (SSH): instaliraj Docker: `curl -fsSL https://get.docker.com | sh && sudo usermod -aG docker $USER`, pa se ponovo prijavi.
 5. Nijedan port ne treba otvarati: saobraćaj ide kroz Cloudflare Tunnel.
 
@@ -83,6 +81,8 @@ crontab -e
 ```
 
 ## Selidba na drugi server
+
+Kad Oracle probni kredit istekne (~7. 1. 2027), server prelazi na jedan od tvojih računara (ne mora biti ovaj). Port ne treba otvarati: Cloudflare Tunnel radi i iza kućnog rutera.
 
 ```bash
 docker compose down                      # stari server

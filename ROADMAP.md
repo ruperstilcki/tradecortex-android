@@ -5,7 +5,7 @@
 > **Trenutno (7. 12. 2026):** faze 0–5 su gotove i proverene: 56 testova servera, 9 Android testova, živa provera na 4 berze
 > (prava mock kupovina SOL/USDT), aplikacija na emulatoru protiv lokalnog servera, lint bez grešaka, release sa R8.
 > **10. 12. 2026:** server radi na https://api.tradecortex.dev (privremena Oracle mašina iz probnog kredita), prijava i sistemski modeli rade sa telefona.
-> **Sledeće:** prvo izdanje je odobreno i prijava sa Play-a radi; skupljaju se testeri (12 × 14 dana); paralelno besplatna A1 mašina (skripta pokušava) i selidba pre ~7. 1. 2027.
+> **Sledeće:** prvo izdanje je odobreno i prijava sa Play-a radi; skupljaju se testeri (12 × 14 dana); kad probni kredit istekne (~7. 1. 2027), server se seli na jedan od tvojih računara.
 
 | Faza | Cilj | Status |
 |---|---|---|
@@ -81,7 +81,8 @@
 Uputstvo korak po korak: `server/README.md`.
 
 - [x] **Ti:** Oracle Cloud nalog (Frankfurt), bez Pay As You Go
-- [ ] ARM A1 mašina: Frankfurt nema kapaciteta, skripta `~/.oci/launch-a1` pokušava 1 OCPU / 6 GB. Do tada radi privremena E5 mašina iz probnog kredita (ističe ~7. 1. 2027, selidba pre toga)
+- [x] Mašina: E5, 1 OCPU / 6 GB, iz probnog kredita (kredit ističe ~7. 1. 2027)
+- [ ] **Ti:** kad kredit istekne, server se seli na jedan od tvojih računara (ne mora biti ovaj); koraci u `server/README.md` → Selidba
 - [x] **Ti:** domen tradecortex.dev (godinu dana, bez automatske obnove), Cloudflare Tunnel → `api.tradecortex.dev`
 - [x] **Ti:** Google Cloud projekat TradeCortex: OAuth Web klijent + Android debug klijent (upload i Play App Signing SHA-1 u fazi 7)
 - [x] **Ti:** Gemini API ključ (projekat „TradeCortex AI“, besplatni nivo); sistemski modeli gemini-3.5-flash-lite, gemini-3.8-flash, gemini-4-hydrogen

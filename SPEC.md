@@ -55,7 +55,7 @@ Android (Compose)  ──HTTPS, Bearer sesija──►  api.<domen>  (Cloudflare
 ```
 
 - **Server:** Python 3.12, FastAPI, ccxt (async), httpx, feedparser, google-auth, cryptography (Fernet), SQLite (WAL). Jedan proces: API i agent petlje (asyncio) dele jednu SQLite konekciju, pa sve rute i zavisnosti moraju biti `async def` (obična `def` bi radila u drugoj niti).
-- **Hosting:** Oracle Cloud Always Free (ARM, **EU region**, ne US: Binance blokira US IP adrese) dok je par testera; posle tvoj server. Seli se kopiranjem `data/` i `docker compose up -d` (§12).
+- **Hosting:** Oracle Cloud (**EU region**, ne US: Binance blokira US IP adrese) dok traje probni kredit (~7. 1. 2027); posle toga server radi na jednom od tvojih računara. Seli se kopiranjem `data/` i `docker compose up -d` (§12).
 - **Pristup:** Cloudflare Tunnel (`cloudflared` kontejner) na domenu, npr. `api.tradecortex.com`. Nijedan port nije otvoren na serveru, radi i iza kućnog rutera.
 - **Android:** Kotlin, Compose, Material 3, Ktor klijent, kotlinx.serialization, DataStore, WorkManager, Credential Manager (Google prijava). Ručni DI (`AppContainer`), kao u AdRate-u.
 
@@ -339,7 +339,7 @@ Greške su `{"error": "<kod>", "message": "..."}` sa stabilnim kodovima (`unauth
 
 - `docker compose up -d` pokreće `api` i `cloudflared`. Baza je u `server/data/`.
 - **Selidba:** `docker compose down` → kopiraj `server/data/` i `.env` → na novom serveru `docker compose up -d`. Tunel i domen ostaju isti, aplikacija se ne menja.
-- **Oracle:** ARM A1 (Ubuntu), EU region, nalog prebaciti na Pay-As-You-Go (ostaje besplatno, a mašina se ne oduzima zbog neaktivnosti).
+- **Oracle:** E5 mašina (Ubuntu 26.04) u Frankfurtu, iz probnog kredita. Kad kredit istekne (~7. 1. 2027), server prelazi na jedan od tvojih računara.
 - Rezervna kopija: dnevno `sqlite3 .backup` (cron), čuva se 7 dana.
 
 ## 13. Android aplikacija

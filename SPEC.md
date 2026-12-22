@@ -1,6 +1,6 @@
 # TradeCortex: specifikacija
 
-> Verzija 0.1 · 6. 12. 2026 · status: faza 0 (osnova); server i Android u izradi
+> Verzija 0.1 · 6. 12. 2026 · usklađeno sa kodom 23. 12. 2026 · status: server radi na `api.tradecortex.dev`, aplikacija (0.1.1) je u zatvorenom testiranju na Play-u (faza 7)
 > Redosled rada je u [ROADMAP.md](ROADMAP.md). Ovaj fajl opisuje **šta** aplikacija radi i **kako**; brojevi i pravila ovde su izvor istine za kod.
 
 ---
@@ -56,27 +56,29 @@ Android (Compose)  ──HTTPS, Bearer sesija──►  api.<domen>  (Cloudflare
 
 - **Server:** Python 3.12, FastAPI, ccxt (async), httpx, feedparser, google-auth, cryptography (Fernet), SQLite (WAL). Jedan proces: API i agent petlje (asyncio) dele jednu SQLite konekciju, pa sve rute i zavisnosti moraju biti `async def` (obična `def` bi radila u drugoj niti).
 - **Hosting:** Oracle Cloud (**EU region**, ne US: Binance blokira US IP adrese) dok traje probni kredit (~7. 1. 2027); posle toga server radi na jednom od tvojih računara. Seli se kopiranjem `data/` i `docker compose up -d` (§12).
-- **Pristup:** Cloudflare Tunnel (`cloudflared` kontejner) na domenu, npr. `api.tradecortex.com`. Nijedan port nije otvoren na serveru, radi i iza kućnog rutera.
-- **Android:** Kotlin, Compose, Material 3, Ktor klijent, kotlinx.serialization, DataStore, WorkManager, Credential Manager (Google prijava). Ručni DI (`AppContainer`), kao u AdRate-u.
+- **Pristup:** Cloudflare Tunnel (`cloudflared` kontejner) na domenu `api.tradecortex.dev`. Nijedan port nije otvoren na serveru, radi i iza kućnog rutera.
+- **Android:** Kotlin, Compose, Material 3, Ktor klijent, kotlinx.serialization, SharedPreferences (sesija, jezik, obaveštenja), WorkManager, Credential Manager (Google prijava). Ručni DI (`AppContainer`), kao u AdRate-u.
 
 ### 4.1 Struktura repozitorijuma
 
 ```
 app/                      Android aplikacija (app.tradecortex)
   src/main/java/app/tradecortex/
-    data/      ApiClient, modeli (DTO), SessionStore, repozitorijumi
-    ui/        navigation (AuthGate, MainScaffold), dashboard, decisions, news, settings, llm, admin, onboarding, theme, common
-    work/      EventsWorker (obaveštenja)
+    AppContainer.kt (ručni DI), AppLocale.kt, MainActivity.kt, TradeCortexApp.kt
+    data/      ApiClient, Models (DTO), AuthRepository, Repositories, Settings (sesijski token, jezik)
+    ui/        navigation (AuthGate, MainScreen), auth (prijava, onboarding), overview, decisions, news,
+               settings (uključuje LlmModelsScreen), admin, theme, common
+    notify/    EventsWorker, Notifications (obaveštenja)
 server/
   tradecortex/
-    config.py  db.py  clock.py  secrets.py  auth.py  main.py
-    api/       auth, me, settings, portfolio, feed, llm, exchanges, admin
+    config.py  db.py  clock.py  keybox.py (Fernet)  auth.py  services.py  backup.py  main.py
+    api/       account (prijava, nalog), agent_api, portfolio_api, llm_api, admin, common
     exchanges/ profiles.py (provizije), market.py (ccxt + keš), paper.py (simulacija izvršenja)
     news/      sources.py (RSS, Binance objave, Fear & Greed), dedup.py, ingest.py
-    llm/       providers.py (Gemini, OpenAI-kompatibilni), chain.py (redosled, kvote), prompts.py, analysis.py, review.py
+    llm/       providers.py (Gemini, OpenAI-kompatibilni), chain.py (redosled, kvote), prompts.py, analysis.py
     quant/     indicators.py, plans.py, model.py (verovatnoća, EV, veličina), risk.py
-    agent/     engine.py (procena po korisniku), monitor.py (SL/TP), scheduler.py (petlje)
-    migrations/001_init.sql
+    agent/     engine.py (procena po korisniku), monitor.py (SL/TP), scheduler.py (petlje), portfolio.py, settings.py
+    migrations/001_init.sql, 002_fast_news.sql
   tests/       pytest (bez mreže: lažna berza i lažni LLM)
   Dockerfile  docker-compose.yml  .env.example  requirements.in  requirements.lock
 play/                     listing, pravne stranice, uputstvo za objavu
@@ -303,7 +305,7 @@ Ako je iznos ispod min. iznosa berze, kandidat se preskače (`below_min_notional
 |---|---|
 | `POST /auth/google` `{idToken}` | prijava → `{token, user}` |
 | `POST /auth/logout` | briše sesiju |
-| `GET /me` · `POST /me/onboarding` · `DELETE /me` | nalog, prihvatanje uslova, brisanje naloga |
+| `GET /me` · `PUT /me` `{useSystemLlm}` · `POST /me/onboarding` · `DELETE /me` | nalog, rezerva sa sistemskim modelima, prihvatanje uslova, brisanje naloga |
 | `GET /config/public` | `terms_version`, `min_app_version`, planovi, risk profili, `asset_universe` (bez prijave) |
 | `GET /settings` · `PUT /settings` | podešavanja agenta (§8) |
 | `POST /settings/exchange` `{exchangeId, closePositions}` | promena berze (§7.2) |
@@ -316,10 +318,11 @@ Ako je iznos ispod min. iznosa berze, kandidat se preskače (`below_min_notional
 | `GET /exchanges` | profili berzi |
 | `GET/POST /llm/models` · `PUT/DELETE /llm/models/{id}` · `POST /llm/models/order` | korisnikovi modeli |
 | `GET /llm/status` | aktivan model, preostalo sistemskih odluka danas |
+| `GET /admin/overview` | admin: brojke (korisnici na čekanju i odobreni, aktivni agenti, vesti, sistemski modeli) |
 | `GET /admin/users` · `POST /admin/users/{id}` `{status, role, llmDailyLimit}` | admin: korisnici |
 | `GET/POST /admin/llm/models` · `PUT/DELETE /admin/llm/models/{id}` · `POST /admin/llm/models/order` | admin: sistemski modeli |
 | `GET /admin/usage?days=7` | admin: potrošnja po modelu i korisniku |
-| `GET/PUT /admin/exchanges/{id}` · `GET/POST/PUT/DELETE /admin/sources` · `GET/PUT /admin/config` | admin: provizije, izvori, podešavanja |
+| `GET /admin/exchanges` · `PUT /admin/exchanges/{id}` · `GET/POST/PUT/DELETE /admin/sources` · `GET/PUT /admin/config` | admin: provizije, izvori, podešavanja |
 | `GET /health` | provera servera (bez prijave) |
 
 Greške su `{"error": "<kod>", "message": "..."}` sa stabilnim kodovima (`unauthorized`, `not_approved`, `positions_open`, `validation`, `not_found`…); aplikacija ih prevodi.

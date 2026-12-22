@@ -15,7 +15,7 @@
 | 3 | Server: kvant model i agent | ✅ |
 | 4 | Server: API, prijava, admin | ✅ |
 | 5 | Android aplikacija | ✅ |
-| 6 | Hosting (Oracle + Cloudflare) | ⏳ |
+| 6 | Hosting (Oracle + Cloudflare) | 🔄 radi od 10. 12.; ostaje selidba |
 | 7 | Zatvoreno testiranje na Play-u | 🔄 |
 | 8 | PRO pretplata | ⏳ kasnije |
 | 9 | Pravi novac | ⏳ kasnije |
